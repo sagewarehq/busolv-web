@@ -18,440 +18,77 @@
     })(window, document, "clarity", "script", "xqtms80tr7");
 </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Busolv: AI Calorie Counter</title>
+    <meta name="description" content="Snap your plate, know your day. Busolv finds the foods in a photo and counts the calories and macros, on iPhone and Android.">
+    <meta name="theme-color" content="#7653f6">
+    <link rel="canonical" href="https://busolv.app/">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta property="og:site_name" content="Busolv">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://busolv.app/">
+    <meta property="og:title" content="Busolv: AI Calorie Counter">
+    <meta property="og:description" content="Snap your plate, know your day. Busolv finds the foods in a photo and counts the calories and macros, on iPhone and Android.">
+    <meta property="og:image" content="https://busolv.app/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        :root { --purple: #7653f6; }
+        * { box-sizing: border-box; margin: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
+            min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+            background: var(--purple); color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
-
-        header {
-            background: #fff;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+        /* Food icons, tilted a little and drifting down. */
+        .pattern {
+            position: fixed; inset: 0; overflow: hidden; z-index: 0;
+            /* Fainter behind the words. */
+            -webkit-mask: radial-gradient(ellipse 300px 330px at center, rgba(0,0,0,0.25) 60%, #000 100%);
+            mask: radial-gradient(ellipse 300px 330px at center, rgba(0,0,0,0.25) 60%, #000 100%);
         }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .pattern::before {
+            content: ""; position: absolute; inset: -60%; opacity: 0.2;
+            background: url(assets/pattern.svg) 0 0 / 270px 216px repeat;
+            transform: rotate(-14deg); animation: drift 24s linear infinite;
         }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: #333;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-        }
-
-        .download-wrapper {
-            position: relative;
-        }
-
-        .download-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 0.6rem 1.5rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: transform 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            cursor: pointer;
-            user-select: none;
-            border: none;
-            font-size: 1rem;
-            font-family: inherit;
-        }
-
-        .download-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .download-btn .chevron {
-            width: 10px;
-            height: 10px;
-            border-right: 2px solid white;
-            border-bottom: 2px solid white;
-            transform: rotate(45deg) translateY(-2px);
-            transition: transform 0.2s;
-            flex-shrink: 0;
-        }
-
-        .download-btn[aria-expanded="true"] .chevron {
-            transform: rotate(-135deg) translateY(-2px);
-        }
-
-        .download-dropdown {
-            position: absolute;
-            top: calc(100% + 12px);
-            left: 50%;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
-            padding: 0.75rem;
-            z-index: 200;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            min-width: 200px;
-            pointer-events: none;
-            opacity: 0;
-            transform: translateX(-50%) translateY(-6px) scale(0.98);
-            transform-origin: top center;
-            transition: opacity 0.18s ease, transform 0.18s ease;
-        }
-
-        .download-dropdown::before {
-            content: '';
-            position: absolute;
-            top: -6px;
-            left: 50%;
-            width: 12px;
-            height: 12px;
-            background: white;
-            transform: translateX(-50%) rotate(45deg);
-            box-shadow: -2px -2px 4px rgba(0,0,0,0.06);
-        }
-
-        .download-dropdown.open {
-            pointer-events: auto;
-            opacity: 1;
-            transform: translateX(-50%) translateY(0) scale(1);
-        }
-
-        .download-dropdown a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.4rem 0.5rem;
-            border-radius: 8px;
-            line-height: 0;
-            transition: background 0.15s;
-        }
-
-        .download-dropdown a:hover {
-            background: #f7f8fc;
-        }
-
-        .download-dropdown a:first-child img {
-            height: 38px;
-        }
-
-        .download-dropdown a:last-child img {
-            width: 114px;
-            height: 38px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        }
-
-        .hero-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 16px;
-            margin: 0 auto 1.5rem;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: #1a202c;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: #4a5568;
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .app-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .app-buttons a {
-            display: inline-block;
-        }
-
-        #download {
-            scroll-margin-top: 80px;
-        }
-
-        .app-buttons img {
-            height: 50px;
-            display: block;
-            transition: transform 0.2s;
-        }
-
-        .app-buttons a:last-child img {
-            width: 150px;
-            height: 50px;
-        }
-
-        .app-buttons img:hover {
-            transform: scale(1.05);
-        }
-
-        .screenshots {
-            padding: 4rem 2rem;
-            background: white;
-            overflow-x: auto;
-        }
-
-        .screenshots-container {
-            display: flex;
-            gap: 1.5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            justify-content: center;
-            flex-wrap: wrap;
-            padding: 1rem;
-        }
-
-        .screenshot {
-            width: 180px;
-            min-width: 180px;
-            height: auto;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            flex-shrink: 0;
-            padding: 0;
-        }
-        
-        .screenshot img {
-            width: 100%;
-            height: auto;
-            border-radius: 20px;
-            display: block;
-        }
-
-        .community {
-            background: #f7fafc;
-            padding: 3rem 2rem;
-            text-align: center;
-        }
-
-        .community h2 {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            color: #1a202c;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-        }
-
-        .social-links a {
-            color: #667eea;
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .social-links a:hover {
-            color: #764ba2;
-        }
-
-        footer {
-            background: #2d3748;
-            color: white;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        .footer-links {
-            margin-bottom: 1rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.5rem 1rem;
-        }
-
-        .footer-links a {
-            color: #a0aec0;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .screenshots-container {
-                justify-content: center;
-            }
-
-            nav {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
+        @keyframes drift { to { background-position: 0 216px; } }
+        @media (prefers-reduced-motion: reduce) { .pattern::before { animation: none; } }
+        main { position: relative; z-index: 1; display: grid; justify-items: center; gap: 28px; padding: 40px 24px; text-align: center; }
+        .logo { width: min(420px, 78vw); height: auto; display: block; }
+        h1 { font: 800 clamp(22px, 4.4vw, 30px)/1.2 ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: -0.01em; text-wrap: balance; }
+        .lead { margin-top: 8px; font-size: 17px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+        .get { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .get a { border-radius: 9px; }
+        .get img { display: block; height: 54px; width: 162px; }
+        a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        nav { display: grid; grid-template-columns: repeat(3, auto); gap: 0 48px; text-align: left; margin-top: 4px; }
+        nav div { display: grid; align-content: start; }
+        nav h2 { font: 800 13px/1.3 ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; margin-bottom: 4px; }
+        nav a { color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; padding: 5px 0; }
+        nav a:hover { text-decoration: underline; }
+        small { font-size: 13px; }
+        @media (max-width: 400px) { nav { gap: 0 30px; } .get img { height: 50px; width: 150px; } }
     </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="#" class="logo">
-                <img src="assets/busolv-icon-logo.png" alt="Busolv Logo" class="logo-icon">
-                <span>Busolv: AI Calorie Counter</span>
-            </a>
-            <div class="download-wrapper">
-                <button class="download-btn" id="nav-download">
-                    Download
-                    <span class="chevron"></span>
-                </button>
-                <div class="download-dropdown" id="download-dropdown">
-                    <a href="https://apps.apple.com/ph/app/busolv-ai-calorie-counter/id6739562631" target="_blank">
-                        <img src="assets/badge-app-store.svg" alt="Download on the App Store">
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=io.sageware.Busolv&hl=en" target="_blank">
-                        <img src="assets/badge-google-play.png" alt="Get it on Google Play">
-                    </a>
-                </div>
-            </div>
-        </nav>
-    </header>
-
+    <div class="pattern" aria-hidden="true"></div>
     <main>
-        <section class="hero">
-            <img src="assets/busolv-icon-logo.png" alt="Busolv Logo" class="hero-icon">
-            <h1>Track Smarter, Eat Better,</br>Reach Your Goals</h1>
-            <p>Busolv makes food tracking effortless with AI-powered logging, personalized insights, and smart recommendations.</p>
-            
-            <div class="app-buttons" id="download">
-                <a href="https://apps.apple.com/ph/app/busolv-ai-calorie-counter/id6739562631" target="_blank">
-                    <img src="assets/badge-app-store.svg" alt="Download on the App Store">
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=io.sageware.Busolv&hl=en" target="_blank">
-                    <img src="assets/badge-google-play.png" alt="Get it on Google Play">
-                </a>
-            </div>
-        </section>
-
-        <section class="screenshots">
-            <div class="screenshots-container">
-                <div class="screenshot">
-                    <img src="assets/screenshot-1.png" alt="Busolv Screenshot 1">
-                </div>
-                <div class="screenshot">
-                    <img src="assets/screenshot-2.png" alt="Busolv Screenshot 2">
-                </div>
-                <div class="screenshot">
-                    <img src="assets/screenshot-3.png" alt="Busolv Screenshot 3">
-                </div>
-                <div class="screenshot">
-                    <img src="assets/screenshot-4.png" alt="Busolv Screenshot 4">
-                </div>
-                <div class="screenshot">
-                    <img src="assets/screenshot-5.png" alt="Busolv Screenshot 5">
-                </div>
-                <div class="screenshot">
-                    <img src="assets/screenshot-6.png" alt="Busolv Screenshot 6">
-                </div>
-            </div>
-        </section>
-
-        <section class="community">
-            <h2>Join Our Nutrition and Fitness Community!</h2>
-            <div class="social-links">
-                <a href="https://www.facebook.com/profile.php?id=61569882724812" target="_blank">Facebook</a>
-                
-                <a href="https://www.instagram.com/busolvapp/" target="_blank">Instagram</a>
-                <a href="https://www.tiktok.com/@busolvapp?lang=en" target="_blank">TikTok</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-links">
-            <a href="faq.html">FAQ</a>
-            <a href="privacy-policy/">Privacy Policy</a>
-            <a href="terms-of-use/">Terms of Service</a>
+        <img class="logo" src="assets/busolv-logo-white.svg" alt="Busolv" width="588" height="154">
+        <div>
+            <h1>Snap your plate. Know your day.</h1>
+            <p class="lead">The AI calorie counter for iPhone and Android.</p>
         </div>
-        <p>© 2026 Busolv. All rights reserved.</p>
-    </footer>
-    <script>
-        const navBtn = document.getElementById('nav-download');
-        const dropdown = document.getElementById('download-dropdown');
-
-        function openDropdown() {
-            dropdown.classList.add('open');
-        }
-
-        function closeDropdown() {
-            dropdown.classList.remove('open');
-        }
-
-        navBtn.addEventListener('click', function() {
-            const ua = navigator.userAgent;
-            if (/iPad|iPhone|iPod/.test(ua)) {
-                window.open('https://apps.apple.com/ph/app/busolv-ai-calorie-counter/id6739562631', '_blank');
-            } else if (/Android/.test(ua)) {
-                window.open('https://play.google.com/store/apps/details?id=io.sageware.Busolv&hl=en', '_blank');
-            } else {
-                dropdown.classList.contains('open') ? closeDropdown() : openDropdown();
-            }
-        });
-
-        document.addEventListener('click', function(e) {
-            if (!navBtn.contains(e.target) && !dropdown.contains(e.target)) {
-                closeDropdown();
-            }
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeDropdown();
-        });
-
-        dropdown.addEventListener('focusout', function(e) {
-            if (!dropdown.contains(e.relatedTarget)) closeDropdown();
-        });
-    </script>
+        <div class="get">
+            <a href="https://apps.apple.com/ph/app/busolv-ai-calorie-counter/id6739562631"><img src="assets/badge-app-store.svg" alt="Download on the App Store"></a>
+            <a href="https://play.google.com/store/apps/details?id=io.sageware.Busolv&amp;hl=en"><img src="assets/badge-google-play.png" alt="Get it on Google Play"></a>
+        </div>
+        <nav aria-label="More">
+            <div><h2>Help</h2><a href="faq.html">FAQ</a><a href="mailto:support@busolv.app">Support</a></div>
+            <div><h2>Follow</h2><a href="https://www.instagram.com/busolvapp/">Instagram</a><a href="https://www.tiktok.com/@busolvapp?lang=en">TikTok</a><a href="https://www.facebook.com/profile.php?id=61569882724812">Facebook</a></div>
+            <div><h2>Legal</h2><a href="privacy-policy/">Privacy</a><a href="terms-of-use/">Terms</a></div>
+        </nav>
+        <small>© 2026 Busolv</small>
+    </main>
 </body>
 </html>

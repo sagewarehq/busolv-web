@@ -18,206 +18,68 @@
     })(window, document, "clarity", "script", "xqtms80tr7");
 </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Terms of Use - Busolv</title>
+    <meta name="description" content="The terms for using the Busolv app.">
+    <meta name="theme-color" content="#7653f6">
+    <link rel="canonical" href="https://busolv.app/terms-of-use/">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <meta property="og:site_name" content="Busolv">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://busolv.app/terms-of-use/">
+    <meta property="og:title" content="Terms of Use - Busolv">
+    <meta property="og:description" content="The terms for using the Busolv app.">
+    <meta property="og:image" content="https://busolv.app/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root { --purple: #7653f6; --link: #5a35e0; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #fff; color: #111; font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+        /* The home page's food icons, across the top. */
+        header { position: relative; overflow: hidden; background: var(--purple); color: #fff; }
+        header::before {
+            content: ""; position: absolute; inset: -150% -50%; opacity: 0.2;
+            background: url(../assets/pattern.svg) 0 0 / 270px 216px repeat;
+            transform: rotate(-14deg); animation: drift 24s linear infinite;
         }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f7fa;
-        }
-
-        header {
-            background: #fff;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        nav {
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: #333;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-        }
-
-        .back-link {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem;
-            background: white;
-            min-height: calc(100vh - 200px);
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            color: #1a202c;
-            padding-bottom: 1rem;
-            border-bottom: 3px solid #667eea;
-        }
-
-        .last-updated {
-            color: #718096;
-            font-size: 0.9rem;
-            margin-bottom: 2rem;
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            color: #2d3748;
-        }
-
-        h3 {
-            font-size: 1.3rem;
-            margin-top: 1.5rem;
-            margin-bottom: 0.75rem;
-            color: #4a5568;
-        }
-
-        p {
-            margin-bottom: 1rem;
-            color: #4a5568;
-        }
-
-        strong {
-            color: #2d3748;
-            font-weight: 600;
-        }
-
-        ul, ol {
-            margin-left: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        li {
-            margin-bottom: 0.5rem;
-            color: #4a5568;
-        }
-
-        a {
-            color: #667eea;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .highlight {
-            background: #edf2f7;
-            padding: 1rem;
-            border-left: 4px solid #667eea;
-            margin: 1.5rem 0;
-        }
-
-        .important-box {
-            background: #fff5f5;
-            border-left: 4px solid #fc8181;
-            padding: 1rem;
-            margin: 1.5rem 0;
-        }
-
-        .success-box {
-            background: #f0fff4;
-            border-left: 4px solid #48bb78;
-            padding: 1rem;
-            margin: 1.5rem 0;
-        }
-
-        footer {
-            background: #2d3748;
-            color: white;
-            padding: 2rem;
-            text-align: center;
-            margin-top: 3rem;
-        }
-
-        .footer-links {
-            margin-bottom: 1rem;
-        }
-
-        .footer-links a {
-            color: #a0aec0;
-            margin: 0 1rem;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-            }
-
-            h3 {
-                font-size: 1.2rem;
-            }
-
-            .container {
-                padding: 1rem;
-            }
-        }
+        @keyframes drift { to { background-position: 0 216px; } }
+        @media (prefers-reduced-motion: reduce) { header::before { animation: none; } }
+        .top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; }
+        .mark { width: 124px; height: auto; display: block; }
+        .app { background: #000; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1; padding: 14px 18px; border-radius: 999px; }
+        .title { position: relative; max-width: 728px; margin: 0 auto; padding: 36px 24px 44px; }
+        h1 { font: 800 clamp(32px, 6vw, 44px)/1.1 ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+        .title p { margin: 10px 0 0; font-weight: 600; }
+        main { max-width: 728px; margin: 0 auto; padding: 32px 24px 56px; }
+        h2 { font: 800 22px/1.3 ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; margin: 40px 0 8px; }
+        h3 { font-size: 17px; margin: 24px 0 4px; }
+        p, ul { margin: 0 0 12px; }
+        ul { padding-left: 22px; }
+        li { margin-bottom: 6px; }
+        main a { color: var(--link); overflow-wrap: anywhere; }
+        a:focus-visible, summary:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+        footer { background: #000; color: #fff; padding: 32px 24px 40px; text-align: center; font-size: 15px; }
+        footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-bottom: 12px; }
+        footer a { color: #fff; text-decoration: none; padding: 8px 0; }
+        footer a:hover { text-decoration: underline; }
+        .important-box { margin-top: 32px; padding: 18px 20px; border-radius: 20px; background: #f1edff; }
     </style>
 </head>
 <body>
     <header>
-        <nav>
-            <a href="../index.html" class="logo">
-                <img src="../assets/busolv-icon-logo.png" alt="Busolv Logo" class="logo-icon">
-                <span>Busolv</span>
-            </a>
-            <a href="../index.html" class="back-link">← Back to Home</a>
-        </nav>
+        <div class="top">
+            <a href="../index.html"><img class="mark" src="../assets/busolv-logo-white.svg" alt="Busolv" width="588" height="154"></a>
+            <a class="app" href="../index.html">Get the app</a>
+        </div>
+        <div class="title">
+            <h1>Terms of Use</h1>
+            <p>Effective Date: March 10, 2025</p>
+        </div>
     </header>
 
-    <div class="container">
-        <h1>Terms of Use</h1>
-        <p class="last-updated">Effective Date: March 10, 2025</p>
-
+    <main>
         <p>These Terms of Use ("Terms") govern your access to and use of the Busolv mobile application ("the App") provided by Sageware Solutions Inc. ("we," "our," "us"). By accessing or using the App, you agree to comply with and be bound by these Terms. If you do not agree with these Terms, you may not use the App.</p>
 
         <h2>1. Acceptance of Terms</h2>
@@ -289,16 +151,16 @@
         <div class="important-box">
             <strong>Important:</strong> By using the App, you agree to comply with and be bound by these Terms. If you do not agree with these Terms, you may not use the App.
         </div>
-    </div>
+    </main>
 
     <footer>
-        <div class="footer-links">
+        <nav aria-label="Footer">
             <a href="../index.html">Home</a>
             <a href="../faq.html">FAQ</a>
-            <a href="../privacy-policy/">Privacy Policy</a>
-            <a href="../terms-of-use/">Terms of Service</a>
-        </div>
-        <p>© 2026 Busolv. All rights reserved.</p>
+            <a href="../privacy-policy/">Privacy</a>
+            <a href="../terms-of-use/">Terms</a>
+        </nav>
+        © 2026 Busolv
     </footer>
 </body>
 </html>

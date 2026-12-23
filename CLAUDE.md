@@ -6,11 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Marketing site for Busolv, an AI calorie counter app (iOS + Android). Static HTML, no build step, no framework, no dependencies. Deployed at busolv.app (see `CNAME`).
 
-- `index.html` — landing page (hero, download dropdown, screenshots, community links)
+- `index.html` — landing page: one purple screen with the logo, a line, both store badges and links, after Superfit's (`sagewarehq/superfit`, `superfit-www/`)
 - `faq.html` — FAQ accordion page
 - `privacy-policy/index.html` — privacy policy (served at `/privacy-policy/`)
 - `terms-of-use/index.html` — terms of service (served at `/terms-of-use/`)
-- `assets/` — logo, App Store / Google Play badges, screenshots
+- `assets/` — logo, `pattern.svg` (the tiled food icons, from Lucide, ISC licence), favicons, `og.png` (link preview), App Store / Google Play badges. The screenshots and `busolv-icon-logo.png` aren't used by a page
 - `sitemap.xml` — all 4 pages
 - `f2a72ccb9b854dc78ee29edfa9059fcf.txt` — IndexNow key file (key: `f2a72ccb9b854dc78ee29edfa9059fcf`)
 
@@ -20,12 +20,12 @@ All 4 pages carry, right after `<head>`: GA4 (`gtag.js`, ID `G-LW1SLTFTGT`) then
 
 ## Architecture
 
-Each HTML file is fully self-contained: CSS in a `<style>` block in its own `<head>`, small inline `<script>` at the bottom of pages that need JS. No shared stylesheet or JS file, no templating — header/footer/nav markup is duplicated across all four pages and must be updated in each file individually when changed.
+Each HTML file is fully self-contained: CSS in a `<style>` block in its own `<head>`, no page needs JS beyond analytics. No shared stylesheet or JS file, no templating — header/footer/nav markup is duplicated across all four pages and must be updated in each file individually when changed.
 
-- `index.html` has platform-aware download logic: nav download button detects iOS/Android via user agent and opens the matching store link directly; otherwise opens a dropdown (`#download-dropdown`) with both store badges.
-- `faq.html` has a plain accordion: click toggles `.active` on `.faq-item`, closes other open items.
+- The brand purple is `#7653f6`, with white on it. `pattern.svg` drifts behind the landing page and every header, and stands still with Reduce Motion.
+- `faq.html` is `<details>` elements; no page has JS of its own.
 - Policy pages live in subdirectories (`privacy-policy/`, `terms-of-use/`) so links are clean paths, not `.html` files — keep that pattern for new policy-style pages.
-- App Store / Google Play URLs are hardcoded in `index.html`'s script block — no config file.
+- App Store / Google Play URLs are hardcoded in `index.html`'s badge links — no config file.
 
 ## Running / previewing
 
