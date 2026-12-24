@@ -100,7 +100,7 @@
         <p>You sign in with Apple or Google. We get an account ID, your email address (or Apple's private relay address) and your name, if you share it.</p>
 
         <h3>Your profile and health information</h3>
-        <p>What you enter: your birthday, sex, height, weight and weight goal, activity level, diet, foods you avoid, health conditions you choose to tell us, sleep and wake times, and your nutrition targets. We keep this with your account on our servers.</p>
+        <p>What you enter: your birthday, sex, height, weight and weight goal, activity level, diet, foods you avoid, health conditions you choose to tell us, sleep and wake times, your nutrition targets, and how you found Busolv, if you tell us. We keep this with your account on our servers.</p>
 
         <h3>What you log</h3>
         <p>Food, meals, water, measurements, goals and fasting hours. In Busolv 2.0 and later for iPhone, your food log, plate photos, body measurements and coach chats are kept on your iPhone and in your iPhone's own backups. Your weigh-ins are also kept with your account. Older versions, and Busolv for Android, also keep your food log with your account.</p>
@@ -118,7 +118,7 @@
         <p>Which plan you have, when it started and when it ends. Apple or Google takes the payment, and we never see your card.</p>
 
         <h3>How you use the app</h3>
-        <p>The screens you open, the features you use, your device type, system and app version, and device and account identifiers. We also record some sessions on iPhone, to see where the app is hard to use. Text, photos and charts are hidden in those recordings.</p>
+        <p>The screens you open, the features you use, such as when you log a food and whether you used a photo or a barcode, your device type, system and app version, and device and account identifiers. We also record some sessions on iPhone, to see where the app is hard to use. Text, photos and charts are hidden in those recordings.</p>
 
         <h3>Crashes and errors</h3>
         <p>When something fails, we get a report with technical details, your account ID and IP address. A report on a failed AI request can include the request itself, such as your description of the meal, your diet and your health conditions.</p>
@@ -135,7 +135,7 @@
             <li>To see which of our ads bring people to Busolv. See section 4.</li>
             <li>To answer you, and tell you about important changes.</li>
         </ul>
-        <p>We use health information to give you the features you ask for. We don't use it for advertising.</p>
+        <p>We use health information to give you the features you ask for. We also use one part of it, whether your goal is to lose, maintain or gain weight, to see how Busolv works for people with each goal. We don't use health information for advertising.</p>
 
         <h2 id="ai">3. AI features</h2>
         <p>Our server sends what's needed to Google's Gemini and returns the answer:</p>
@@ -152,9 +152,9 @@
             <li><strong>Google (Gemini):</strong> AI features.</li>
             <li><strong>RevenueCat, Apple and Google Play:</strong> purchases and subscriptions. RevenueCat also tells PostHog when you start a trial, subscribe, renew or cancel.</li>
             <li><strong>Superwall:</strong> the screens that offer Busolv Pro, in versions for iPhone before 2.0.</li>
-            <li><strong>PostHog:</strong> how the app is used, with your account ID and name, and session recordings.</li>
+            <li><strong>PostHog:</strong> how the app is used, with your account ID and name, and session recordings. Busolv 2.0 and later for iPhone also sends whether your goal is to lose, maintain or gain weight, and how you found Busolv, but not what you eat, what you weigh or your health conditions.</li>
             <li><strong>Sentry:</strong> crash and error reports.</li>
-            <li><strong>Meta (Facebook and Instagram):</strong> to measure our ads. The Facebook SDK in the app tells Meta when it's opened, and of some actions, such as finishing setup, logging your tenth food or first using the coach, with device information. In Busolv 2.0 and later for iPhone, if you allow tracking, RevenueCat also tells Meta when you start a trial, subscribe or renew, with the price and your device's advertising identifier. If you don't allow it, it doesn't. In older versions, and Busolv for Android, the Facebook SDK itself may tell Meta of purchases. Meta may also use this under its own privacy policy. We don't send it what you eat, what you weigh or your health conditions.</li>
+            <li><strong>Meta (Facebook and Instagram):</strong> to measure our ads. In Busolv 2.0 and later for iPhone, the Facebook SDK in the app tells Meta when it's opened and when you finish setup, with device information. In older versions, it also tells Meta of other actions, such as logging your tenth food or first using the coach. In Busolv 2.0 and later for iPhone, if you allow tracking, RevenueCat also tells Meta when you start a trial, subscribe or renew, with the price and your device's advertising identifier. If you don't allow it, it doesn't. In older versions, and Busolv for Android, the Facebook SDK itself may tell Meta of purchases. Meta may also use this under its own privacy policy. We don't send it what you eat, what you weigh or your health conditions.</li>
             <li><strong>Open Food Facts:</strong> the barcode you scan, to find the product.</li>
         </ul>
         <p>If you turn on sharing with our Superfit app, your weight, body fat and measurements are shared between the two apps on your iPhone.</p>
