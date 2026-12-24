@@ -8,6 +8,8 @@ also: guide/insights, guide/body
 ---
 Go to **Settings › Apple Health** and tap `Connect Apple Health`. Then choose what goes each way.
 
+![Before you connect](health)
+
 | Turn on | What it does |
 |---|---|
 | Food, under **Saved to Health** | Sends each day's calories, protein, carbs and fat |

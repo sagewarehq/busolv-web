@@ -6,6 +6,8 @@ description: What you can do for free, what Pro adds, and how to restore or canc
 keywords: subscription price cost trial cancel restore purchases redeem code upgrade premium free limits refund
 also: guide/log-food, guide/account
 ---
+![Settings › Subscription, on Free](subscription)
+
 You can log every meal and follow your plan without paying. Pro adds the AI and Insights.
 
 | | Free | Pro |

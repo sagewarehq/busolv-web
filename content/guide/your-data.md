@@ -12,6 +12,8 @@ Your weigh-ins are kept on your iPhone and with your account. So are your profil
 
 ## Export a copy
 
+![Export and Import, in Settings › Data](data)
+
 Go to **Settings › Data** and tap `Export`, then choose where to save the file. Plate photos aren't in it.
 
 ## Move to a new iPhone

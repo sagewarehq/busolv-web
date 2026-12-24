@@ -8,6 +8,8 @@ also: guide/your-data, guide/busolv-pro
 ---
 All three are in **Settings › Account**.
 
+![Settings › Account](account)
+
 | Tap | What happens |
 |---|---|
 | `Log Out` | Your food log stays on this iPhone for when you log in again |

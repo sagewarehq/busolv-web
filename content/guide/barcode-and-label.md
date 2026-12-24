@@ -8,6 +8,8 @@ also: guide/your-foods, guide/log-food
 ---
 ## Scan a barcode
 
+![Check it against the package, then save](scanned)
+
 1. Tap a meal in the Journal, then `Barcode`.
 2. Point the camera at it. If it won't scan, tap `Type the number` and enter the digits under the bars.
 3. Check the numbers against the package, then tap `Save`.

@@ -108,6 +108,10 @@ th { font-size: 14px; color: var(--quiet); }
 .shot { float: right; clear: right; width: 232px; margin: 4px 0 24px 36px; }
 .shot img { display: block; width: 100%; height: auto; border-radius: 28px; border: 5px solid #000; background: #000; }
 .shot figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--quiet); text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 4px 0 24px; }
+.shots .shot { float: none; width: auto; margin: 0; }
+.shots .shot img { border-radius: 24% / 20%; }
+@media (max-width: 620px) { .shots { grid-template-columns: repeat(2, 1fr); } }
 .part { margin: 4px 0 24px; }
 .part img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 20px; background: #000; }
 .part figcaption { margin-top: 8px; font-size: 14px; color: var(--quiet); }

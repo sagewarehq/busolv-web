@@ -10,7 +10,8 @@
 // (a PRO badge) and also: <site>/<slug>, … (what to read next).
 //
 // The Markdown is a small part of it: ## and ###, paragraphs, "- " and "1. " lists, | tables |, **bold**, *italic*,
-// [links](/guide/…), `what to tap`, "> " for a note, and ![what it shows](journal) for assets/app/journal.webp.
+// [links](/guide/…), `what to tap`, "> " for a note, and ![what it shows](journal) for assets/app/journal.webp, or
+// several of those on lines of their own to have them side by side.
 // Anything else stops the build, and so does a link to a page or a heading that isn't there.
 
 import crypto from 'node:crypto'
@@ -68,20 +69,25 @@ ${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n
 </tbody></table></div>`
 }
 
+const IMAGE = /^!\[([^\]]+)\]\(([a-z]+)\)$/
+function picture([, caption, name], where) {
+  const file = `assets/app/${name}.webp`
+  if (!fs.existsSync(path.join(ROOT, file))) throw new Error(`${where}: no ${file}`)
+  const [width, height] = webpSize(file)
+  // A whole screen stands beside the text, and part of one goes across it.
+  return `<figure class="${width < height ? 'shot' : 'part'}"><img src="/${file}" alt="" width="${width}" height="${height}" loading="lazy"><figcaption>${inline(caption)}</figcaption></figure>`
+}
+
 function markdown(text, where) {
   return text.trim().split(/\n{2,}/).map((block) => {
     const lines = block.split('\n')
     const every = (re) => lines.every((l) => re.test(l))
     const h = block.match(/^(##+) (.+)$/)
     if (h && lines.length === 1) return `<h${h[1].length} id="${slugify(h[2])}">${inline(h[2])}</h${h[1].length}>`
-    const shot = block.match(/^!\[([^\]]+)\]\(([a-z]+)\)$/)
-    if (shot) {
-      const file = `assets/app/${shot[2]}.webp`
-      if (!fs.existsSync(path.join(ROOT, file))) throw new Error(`${where}: no ${file}`)
-      const [width, height] = webpSize(file)
-      // A whole screen stands beside the text, and part of one goes across it.
-      return `<figure class="${width < height ? 'shot' : 'part'}"><img src="/${file}" alt="" width="${width}" height="${height}" loading="lazy"><figcaption>${inline(shot[1])}</figcaption></figure>`
-    }
+    // Several together stand side by side.
+    if (lines.length > 1 && every(IMAGE)) return `<div class="shots">\n${lines.map((l) => picture(l.match(IMAGE), where)).join('\n')}\n</div>`
+    const shot = block.match(IMAGE)
+    if (shot) return picture(shot, where)
     if (every(/^- /)) return `<ul>\n${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('\n')}\n</ul>`
     if (every(/^\d+\. /)) return `<ol>\n${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('\n')}\n</ol>`
     if (every(/^\|/)) return table(lines)

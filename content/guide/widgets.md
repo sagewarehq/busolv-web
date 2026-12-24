@@ -12,4 +12,6 @@ also: guide/journal
 
 There's a small one and a medium one. Both show today's calories, protein, carbs and fat.
 
+![The medium widget, in Settings › Widgets](widgets)
+
 You can see how it looks first in **Settings › Widgets**.
