@@ -1,0 +1,299 @@
+// Builds the Guide (/guide/), Learn (/learn/), the FAQ (/faq.html), sitemap.xml and every page's footer.
+//
+//   node build.mjs
+//
+// The sources are Markdown in content/: guide/<slug>.md, learn/<slug>.md and faq.md. The pages it writes are
+// committed next to them, since the host serves this folder as it is. Never edit those by hand.
+//
+// An article starts with front matter: title, section (one of SITES' below), order (its place in the section),
+// description (one sentence: search results and under the title), keywords (more words for the search), pro: true
+// (a PRO badge) and also: <site>/<slug>, … (what to read next).
+//
+// The Markdown is a small part of it: ## and ###, paragraphs, "- " and "1. " lists, | tables |, **bold**, *italic*,
+// [links](/guide/…), `what to tap`, "> " for a note, and ![what it shows](journal) for assets/app/journal.webp.
+// Anything else stops the build, and so does a link to a page or a heading that isn't there.
+
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url))
+const ORIGIN = 'https://busolv.app'
+const SITES = {
+  guide: {
+    name: 'Guide', heading: 'How to use Busolv', intro: 'Every screen of the iPhone and Apple Watch app, one task at a time.',
+    sections: ['Getting started', 'Logging food', 'Plan and progress', 'Solv and more', 'Settings and account'],
+  },
+  learn: {
+    name: 'Learn', heading: 'Eat for your goal', intro: 'How to count calories, cut, bulk and maintain, and how each is done in Busolv.',
+    sections: ['Counting calories', 'Cut, bulk or maintain', 'Food and your body'],
+  },
+}
+// Written by hand; only their footer is the build's.
+const BY_HAND = ['index.html', 'support/index.html', 'privacy-policy/index.html', 'terms-of-use/index.html']
+
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8')
+const write = (f, text) => {
+  fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true })
+  fs.writeFileSync(path.join(ROOT, f), text)
+}
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const slugify = (s) => s.toLowerCase().replace(/[’'“”]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const version = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8)
+const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim()
+
+/** Its width and height, from its first bytes. */
+function webpSize(file) {
+  const b = fs.readFileSync(path.join(ROOT, file))
+  if (b.toString('latin1', 12, 16) !== 'VP8 ') throw new Error(`${file}: make it with cwebp, without transparency`)
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]
+}
+
+// MARK: Markdown
+
+// Straight quotes are easier to type, and curly ones to read.
+const curly = (s) => s.replace(/(^|[\s(*])"/g, '$1“').replace(/"/g, '”').replace(/'/g, '’')
+const inline = (s) => esc(curly(s))
+  .replace(/`([^`]+)`/g, '<span class="tap">$1</span>')
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+
+function table(lines) {
+  const rows = lines.map((l) => l.replace(/^\||\|$/g, '').split('|').map((c) => inline(c.trim())))
+  const [head, , ...body] = rows
+  return `<div class="table"><table><thead><tr>${head.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>
+${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div>`
+}
+
+function markdown(text, where) {
+  return text.trim().split(/\n{2,}/).map((block) => {
+    const lines = block.split('\n')
+    const every = (re) => lines.every((l) => re.test(l))
+    const h = block.match(/^(##+) (.+)$/)
+    if (h && lines.length === 1) return `<h${h[1].length} id="${slugify(h[2])}">${inline(h[2])}</h${h[1].length}>`
+    const shot = block.match(/^!\[([^\]]+)\]\(([a-z]+)\)$/)
+    if (shot) {
+      const file = `assets/app/${shot[2]}.webp`
+      if (!fs.existsSync(path.join(ROOT, file))) throw new Error(`${where}: no ${file}`)
+      const [width, height] = webpSize(file)
+      // A whole screen stands beside the text, and part of one goes across it.
+      return `<figure class="${width < height ? 'shot' : 'part'}"><img src="/${file}" alt="" width="${width}" height="${height}" loading="lazy"><figcaption>${inline(shot[1])}</figcaption></figure>`
+    }
+    if (every(/^- /)) return `<ul>\n${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('\n')}\n</ul>`
+    if (every(/^\d+\. /)) return `<ol>\n${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('\n')}\n</ol>`
+    if (every(/^\|/)) return table(lines)
+    if (every(/^> /)) return `<p class="note">${inline(lines.map((l) => l.slice(2)).join(' '))}</p>`
+    if (/^(#|[-*+] |\d+\. |!|\||>)/m.test(block)) throw new Error(`${where}: can't read this block:\n${block}`)
+    return `<p>${inline(lines.join(' '))}</p>`
+  }).join('\n')
+}
+
+// MARK: Articles
+
+function articles(site) {
+  const { sections } = SITES[site]
+  return fs.readdirSync(path.join(ROOT, 'content', site)).filter((f) => f.endsWith('.md')).map((f) => {
+    const where = `content/${site}/${f}`
+    const m = read(where).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
+    if (!m) throw new Error(`${where}: no front matter`)
+    const fm = Object.fromEntries(m[1].split('\n').map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]))
+    for (const key of ['title', 'section', 'order', 'description']) if (!fm[key]) throw new Error(`${where}: no ${key}`)
+    if (!sections.includes(fm.section)) throw new Error(`${where}: no section "${fm.section}"`)
+    fm.title = curly(fm.title)
+    fm.description = curly(fm.description)
+    const slug = f.replace(/\.md$/, '')
+    return { ...fm, site, slug, url: `/${site}/${slug}/`, order: Number(fm.order), isPro: fm.pro === 'true', also: (fm.also ?? '').split(',').map((s) => s.trim()).filter(Boolean), body: markdown(m[2], where) }
+  }).sort((a, b) => sections.indexOf(a.section) - sections.indexOf(b.section) || a.order - b.order)
+}
+
+const all = { guide: articles('guide'), learn: articles('learn') }
+const find = (key, from) => {
+  const found = [...all.guide, ...all.learn].find((a) => `${a.site}/${a.slug}` === key)
+  if (!found) throw new Error(`${from.url}: nothing at "${key}" to read next`)
+  return found
+}
+const badge = (a) => (a.isPro ? ' <span class="pro">PRO</span>' : '')
+
+// MARK: What every page has
+
+const FOOTER = `<footer>
+        <nav aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/guide/">Guide</a>
+            <a href="/learn/">Learn</a>
+            <a href="/faq.html">FAQ</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy-policy/">Privacy</a>
+            <a href="/terms-of-use/">Terms</a>
+        </nav>
+        © 2026 Busolv
+    </footer>`
+
+// The analytics are the home page's, so there's one place to change them.
+const ANALYTICS = read('index.html').match(/<!-- Google tag[\s\S]*?(?=\s*<meta charset)/)?.[0]
+if (!ANALYTICS) throw new Error('index.html: no analytics to copy')
+const [CSS, JS] = [version('assets/docs.css'), version('assets/docs.js')]
+
+function page({ url, title, description, here, crumbs = [], main, isDocs = false }) {
+  const link = (href, name, key) => `<a href="${href}"${here === key ? ' class="here"' : ''}>${name}</a>`
+  const trail = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + to })) }
+  return `<!DOCTYPE html>
+<html lang="en">
+<!-- Written by build.mjs. Change content/, then run node build.mjs. -->
+<head>
+${ANALYTICS}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}">
+    <meta name="theme-color" content="#7653f6">
+    <link rel="canonical" href="${ORIGIN}${url}">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta property="og:site_name" content="Busolv">
+    <meta property="og:type" content="${isDocs ? 'article' : 'website'}">
+    <meta property="og:url" content="${ORIGIN}${url}">
+    <meta property="og:title" content="${esc(title)}">
+    <meta property="og:description" content="${esc(description)}">
+    <meta property="og:image" content="${ORIGIN}/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/assets/docs.css?v=${CSS}">
+    <script src="/assets/docs.js?v=${JS}" defer></script>${crumbs.length ? `\n    <script type="application/ld+json">${JSON.stringify(trail)}</script>` : ''}
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="icons" aria-hidden="true"></div>
+        <div class="top">
+            <a href="/"><img class="mark" src="/assets/busolv-logo-white.svg" alt="Busolv" width="588" height="154"></a>
+            <nav aria-label="Main">${link('/guide/', 'Guide', 'guide')}${link('/learn/', 'Learn', 'learn')}${link('/faq.html', 'FAQ', 'faq')}</nav>
+            <a class="app" href="/">Get the app</a>
+        </div>${isDocs ? '' : `
+        <div class="title">
+            ${main.hero}
+        </div>`}
+    </header>
+
+${isDocs ? main : main.body}
+
+    ${FOOTER}
+</body>
+</html>
+`
+}
+
+const SEARCH = (what) => `<div class="search" role="search"><input type="search" placeholder="${what}" aria-label="${what}" autocomplete="off"><ul class="results" aria-live="polite"></ul></div>`
+
+// MARK: Pages
+
+const pages = []
+const put = (file, url, html) => {
+  write(file, html)
+  pages.push({ file, url, html })
+}
+
+for (const [site, { name, heading, intro, sections }] of Object.entries(SITES)) {
+  const list = all[site]
+  // What was built from an article that's gone goes too.
+  fs.rmSync(path.join(ROOT, site), { recursive: true, force: true })
+
+  const other = site === 'guide' ? ['/learn/', 'New to counting calories?', 'Learn how to count, cut, bulk and maintain'] : ['/guide/', 'Looking for something in the app?', 'The Guide goes through every screen']
+  put(`${site}/index.html`, `/${site}/`, page({
+    url: `/${site}/`, title: `${heading} - Busolv`, description: intro, here: site,
+    main: {
+      hero: `<h1>${heading}</h1>
+            <p>${intro}</p>
+            ${SEARCH('Search the guides')}`,
+      body: `    <main id="main" class="home">
+${sections.map((s) => `<section><h2 id="${slugify(s)}">${s}</h2><ul>
+${list.filter((a) => a.section === s).map((a) => `<li><a href="${a.url}"><strong>${esc(a.title)}${badge(a)}</strong><span>${esc(a.description)}</span></a></li>`).join('\n')}
+</ul></section>`).join('\n')}
+<p class="other">${other[1]} <a href="${other[0]}">${other[2]}</a>.</p>
+    </main>`,
+    },
+  }))
+
+  const sidebar = (now) => sections.map((s) => `<h2>${s}</h2><ul>${list.filter((a) => a.section === s).map((a) => `<li><a href="${a.url}"${a === now ? ' aria-current="page"' : ''}>${esc(a.title)}</a></li>`).join('')}</ul>`).join('\n')
+  list.forEach((a, i) => {
+    const [before, after] = [list[i - 1], list[i + 1]]
+    put(`${site}/${a.slug}/index.html`, a.url, page({
+      url: a.url, title: `${a.title} - Busolv ${name}`, description: a.description, here: site, isDocs: true,
+      crumbs: [[name, `/${site}/`], [a.title, a.url]],
+      main: `    <div class="docs">
+<details class="side"><summary>All articles</summary><nav aria-label="${name}">
+${sidebar(a)}
+</nav></details>
+<main id="main"><article>
+<p class="crumb"><a href="/${site}/">${name}</a> › <a href="/${site}/#${slugify(a.section)}">${a.section}</a></p>
+<h1>${esc(a.title)}${badge(a)}</h1>
+<p class="lede">${esc(a.description)}</p>
+${a.body}
+${a.also.length ? `<h2 id="read-next">Read next</h2>\n<ul class="next">${a.also.map((k) => find(k, a)).map((n) => `<li><a href="${n.url}">${esc(n.title)}</a>${badge(n)}<br>${esc(n.description)}</li>`).join('\n')}</ul>` : ''}
+</article>
+<nav class="pager" aria-label="Previous and next">${before ? `<a href="${before.url}"><small>Previous</small>${esc(before.title)}</a>` : '<span></span>'}${after ? `<a class="on" href="${after.url}"><small>Next</small>${esc(after.title)}</a>` : ''}</nav>
+<p class="help">Didn’t find your answer? See the <a href="/faq.html">FAQ</a>, or <a href="/support/">contact support</a>.</p>
+</main></div>`,
+    }))
+  })
+}
+
+// "## topic", then "### question" and its answer.
+const topics = read('content/faq.md').trim().split(/^## /m).slice(1).map((t) => {
+  const [name, ...questions] = t.split(/^### /m)
+  return { name: name.trim(), questions: questions.map((q) => ({ q: q.slice(0, q.indexOf('\n')).trim(), a: markdown(q.slice(q.indexOf('\n')), 'content/faq.md') })) }
+})
+put('faq.html', '/faq.html', page({
+  url: '/faq.html', title: 'FAQ - Busolv: AI Calorie Counter', here: 'faq',
+  description: 'Answers to common questions about Busolv: logging meals, calorie targets, weight, Busolv Pro and your data.',
+  main: {
+    hero: `<h1>Questions &amp; answers</h1>
+            <p>Common questions about Busolv.</p>
+            ${SEARCH('Search the guides')}`,
+    body: `    <main id="main" class="faq">
+${topics.map((t) => `<h2 id="${slugify(t.name)}">${inline(t.name)}</h2>
+${t.questions.map(({ q, a }) => `<details id="${slugify(q)}"><summary>${inline(q)}</summary><div>${a}</div></details>`).join('\n')}`).join('\n')}
+<p class="other">Still stuck? <a href="/support/">Contact support</a>, or look in the <a href="/guide/">Guide</a>.</p>
+    </main>`,
+  },
+}))
+
+write('assets/search.json', JSON.stringify([
+  ...['guide', 'learn'].flatMap((s) => all[s].map((a) => ({ url: a.url, title: a.title, in: SITES[s].name, words: `${a.description} ${curly(a.keywords ?? '')}`, text: plain(a.body) }))),
+  ...topics.flatMap((t) => t.questions.map(({ q, a }) => ({ url: `/faq.html#${slugify(q)}`, title: curly(q), in: 'FAQ', words: '', text: plain(a) }))),
+]))
+
+for (const file of BY_HAND) {
+  const html = read(file)
+  // The home page has its own links, and no footer.
+  const now = html.replace(/<footer>[\s\S]*?<\/footer>/, () => FOOTER)
+  if (now !== html) write(file, now)
+  pages.push({ file, url: `/${file.replace(/index\.html$/, '')}`, html: now })
+}
+
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((p) => p.url).sort().map((u) => `  <url>\n    <loc>${ORIGIN}${u}</loc>\n  </url>`).join('\n')}
+</urlset>
+`)
+
+// MARK: Links
+
+const broken = []
+for (const { file, url, html } of pages) {
+  for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^(https?:|mailto:|data:)/.test(href)) continue
+    const to = new URL(href, ORIGIN + url)
+    const target = path.join(ROOT, to.pathname.endsWith('/') ? `${to.pathname}index.html` : to.pathname)
+    if (!fs.existsSync(target)) broken.push(`${file}: ${href}`)
+    else if (to.hash && !fs.readFileSync(target, 'utf8').includes(`id="${to.hash.slice(1)}"`)) broken.push(`${file}: ${href} (no such heading)`)
+  }
+}
+if (broken.length) {
+  console.error(`Broken links:\n${broken.join('\n')}`)
+  process.exit(1)
+}
+console.log(`${all.guide.length} guide articles, ${all.learn.length} to learn from, ${topics.flatMap((t) => t.questions).length} questions. ${pages.length} pages, no broken links.`)
