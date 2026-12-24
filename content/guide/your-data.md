@@ -6,7 +6,9 @@ description: Export a copy, bring it to a new iPhone, or import from Superfit.
 keywords: export import backup new iphone transfer restore superfit lost data json
 also: guide/account, guide/apple-health
 ---
-Your food log and measurements are kept on your iPhone, and in your iPhone's own backup if you have that on. **Busolv doesn't have a copy,** so it's worth exporting one now and then.
+In Busolv 2.0 and later, your food log, plate photos, measurements and chats are kept on your iPhone, and in your iPhone's own backup if you have that on. **We don't have a copy of what you log there,** so it's worth exporting one now and then.
+
+Your weigh-ins are kept on your iPhone and with your account. So are your profile and your targets. Versions before 2.0 kept your food log with your account too. The [Privacy Policy](/privacy-policy/) has the details.
 
 ## Export a copy
 

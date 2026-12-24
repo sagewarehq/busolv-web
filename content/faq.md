@@ -74,7 +74,9 @@ Open **Settings › Subscription** and tap `Restore Purchases`, with the Apple A
 
 ### Where is my food log kept?
 
-On your iPhone, and in your iPhone's own backup if you have that on. Busolv doesn't keep a copy, so [export one](/guide/your-data/) if you want to be safe.
+In Busolv 2.0 and later for iPhone, it's on your iPhone, and in your iPhone's own backup if you have that on. We don't have a copy, so [export one](/guide/your-data/) if you want to be safe.
+
+Older versions, and Busolv for Android, also keep your food log with your account. Your weigh-ins and profile are kept with your account in every version. The [Privacy Policy](/privacy-policy/) says what we keep and how to delete it.
 
 ### How do I move to a new iPhone?
 
