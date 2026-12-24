@@ -10,14 +10,14 @@ Log in to Busolv on your iPhone and open it once, so your Watch gets your day. A
 
 ## The pages
 
-Turn the crown to go from one to the next.
+Swipe up or down, or turn the crown, to go from one to the next. On Water, the crown sets the amount instead, so swipe to leave it.
 
 | Page | What's there |
 |---|---|
 | Today | The calories, protein, carbs and fat you have left |
 | Log | Say what you ate, or log a recent food again |
 | Food | What you've logged today |
-| Water | What you've drunk, with a button to add a glass |
+| Water | What you've drunk, with buttons to add or remove some |
 | Window | When your feeding window opens or closes, if you use one |
 
 ## Change how Today looks
@@ -30,6 +30,12 @@ Touch and hold it, then pick `Edge`, `Ring`, `Tiles` or `Bars`.
 - **Log it again.** Tap a food under **Log again**. This is free.
 
 Tap `Undo` if it isn't right. To change an amount, open the food on your iPhone.
+
+## Log water
+
+On Water, tap the `+` button to add a glass. For another amount, turn the crown first: it changes by 50 ml at a time, or 2 fl oz. `−` takes the same amount off. Nothing is logged until you tap.
+
+## Without your iPhone
 
 Foods you log again and water also work without your iPhone. They're sent to it later.
 

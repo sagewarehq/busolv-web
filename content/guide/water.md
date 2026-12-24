@@ -12,6 +12,7 @@ also: guide/journal, guide/nutrition-plan
 
 - **A glass:** tap `+`, then `Log Water`. Tap `Undo` if you didn't mean to.
 - **A little:** in the Journal, tap the glasses or the `+` on the Water card. Each tap adds 100 ml, or 4 fl oz if your drinks are in fl oz. `−` takes it off.
+- **From your wrist:** use the Water page on [Apple Watch](/guide/apple-watch/#log-water).
 
 ## Change how much you aim for
 
