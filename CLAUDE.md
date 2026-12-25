@@ -19,6 +19,7 @@ Marketing site for Busolv, an AI calorie counter app (iOS + Android). Static HTM
 - `assets/` — logo, `pattern.svg` (the tiled food icons, from Lucide, ISC licence), favicons, `docs.css` and `docs.js` (the built pages), `app/` (screenshots for the Guide and Learn), `food/` (pixel foods, from `food-pixels/out/`), `og.png` (link preview), App Store / Google Play badges. The screenshots and `busolv-icon-logo.png` aren't used by a page
 - `.nojekyll` — tells GitHub Pages to serve the folder as it is, and not build `content/` into pages
 - `sitemap.xml` — every page, written by the build
+- `robots.txt` — lets every crawler in and points to the sitemap. Written by hand
 - `f2a72ccb9b854dc78ee29edfa9059fcf.txt` — IndexNow key file (key: `f2a72ccb9b854dc78ee29edfa9059fcf`)
 
 ## Analytics
