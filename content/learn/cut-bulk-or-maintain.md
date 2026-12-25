@@ -33,15 +33,15 @@ The more trained and the leaner you are, the slower it goes. At some point you'l
 
 Busolv has seven goals. Each is a share of your weight, so it fits your size.
 
-| Goal | A week | At 80 kg |
+| Goal | A week | At 80 kg (176 lb) |
 |---|---|---|
-| Fast Cut | −0.75% | −0.6 kg, 660 cal a day under |
-| Cut | −0.5% | −0.4 kg, 440 cal under |
-| Slow Cut | −0.25% | −0.2 kg, 220 cal under |
+| Fast Cut | −0.75% | −0.6 kg (1.3 lb), 660 cal a day under |
+| Cut | −0.5% | −0.4 kg (0.9 lb), 440 cal under |
+| Slow Cut | −0.25% | −0.2 kg (0.4 lb), 220 cal under |
 | Maintain | Steady | At maintenance |
-| Slow Bulk | +0.25% | +0.2 kg, 220 cal over |
-| Bulk | +0.5% | +0.4 kg, 440 cal over |
-| Fast Bulk | +0.75% | +0.6 kg, 660 cal over |
+| Slow Bulk | +0.25% | +0.2 kg (0.4 lb), 220 cal over |
+| Bulk | +0.5% | +0.4 kg (0.9 lb), 440 cal over |
+| Fast Bulk | +0.75% | +0.6 kg (1.3 lb), 660 cal over |
 
 Slower is easier to live with. A fast cut costs you more hunger and possibly muscle. A fast bulk puts on more fat. Keep both for short stretches.
 

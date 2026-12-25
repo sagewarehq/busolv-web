@@ -52,6 +52,12 @@ If it's been less than three weeks, probably nothing. After that, check that you
 
 Tap `+` at the bottom of the screen, then `Log Weight`. Your weigh-ins are in Body, where you can also change or delete them. See [Log your weight and body fat](/guide/body/).
 
+### Can I use pounds and ounces?
+
+Yes. In Busolv 2.0 on iPhone, go to **Settings › Units of Measure** and pick `Imperial` for pounds, feet and inches, and ounces. You can also mix, such as pounds for your weight and grams for food. See [Units](/guide/units-and-location/#units).
+
+On Android, and in older versions for iPhone, open your profile, tap `Edit`, then your weight or height to change its unit. For food, pick grams, ounces or pounds when you type an amount.
+
 ## Busolv Pro
 
 ### What do I get for free, and what's in Busolv Pro?

@@ -16,7 +16,7 @@ Open `Nutrition Plan`, tap `Maintain`, then `Save`. If you've just lost weight, 
 
 ### 2. Set your range
 
-Open `Goals`, tap `Set a goal` and pick `Maintain`. Set `Give or take` to about 1.5% of your weight. At 72 kg, that's 71 to 73 kg.
+Open `Goals`, tap `Set a goal` and pick `Maintain`. Set `Give or take` to about 1.5% of your weight. At 72 kg, that's 71 to 73 kg. At 160 lb, it's 158 to 162 lb.
 
 !range(71 kg, 73 kg)
 

@@ -6,7 +6,7 @@ description: What your body fat percentage tells you, which ways to measure it a
 keywords: body fat percentage bmi lean mass dexa calipers smart scale navy method healthy range
 also: guide/body, learn/maintenance-calories, guide/measurements
 ---
-Your weight is fat and everything else: muscle, bone, organs and water. That "everything else" is your **lean mass**. At 80 kg and 25% body fat, you have 20 kg of fat and 60 kg of lean mass.
+Your weight is fat and everything else: muscle, bone, organs and water. That "everything else" is your **lean mass**. At 80 kg (176 lb) and 25% body fat, you have 20 kg (44 lb) of fat and 60 kg (132 lb) of lean mass.
 
 It tells you what the scale can't. Two people can weigh 80 kg and look nothing alike.
 

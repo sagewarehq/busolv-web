@@ -6,7 +6,7 @@ description: One plate and a kitchen scale. It takes a minute, and it's the most
 keywords: kitchen scale grams tare zero raw cooked rice chicken pasta
 also: learn/several-foods-one-plate, learn/weigh-from-the-container, learn/weigh-a-big-pot
 ---
-Any digital scale that shows grams and has a zero button (often marked *tare*) will do.
+Any digital scale with a zero button (often marked *tare*) will do, in grams or ounces.
 
 ## Weigh one food
 
@@ -24,6 +24,12 @@ Any digital scale that shows grams and has a zero button (often marked *tare*) w
 | Oil, peanut butter, or anything from a jar or tub | [Weigh what you take out](/learn/weigh-from-the-container/) |
 | Bones, peel or leftovers | [Weigh what you didn't eat](/learn/weigh-what-you-left/) |
 | A big pot for a few days | [Weigh the pot, then your portion](/learn/weigh-a-big-pot/) |
+
+## Grams or ounces?
+
+Either works, as long as you pick the same one in Busolv. An ounce is about 28 g.
+
+Grams are easier for small amounts. A tablespoon of oil is 14 g, or 0.5 oz.
 
 ## Raw or cooked?
 
@@ -47,4 +53,4 @@ Leafy greens, cucumber, herbs, black coffee and tea have so few calories that a 
 
 ![Type the grams from your scale](food)
 
-Search for the food, tap the number and type the grams from your scale.
+Search for the food, tap the number and type what your scale shows. If it's in ounces, change **Measure** to **oz** first. To start every food in ounces, see [Units](/guide/units-and-location/#units).

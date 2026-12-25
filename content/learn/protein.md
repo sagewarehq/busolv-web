@@ -10,13 +10,13 @@ Protein builds and repairs muscle, and it keeps you full. If you only watch one 
 
 ## How much
 
-| You | A day, per kilo | At 70 kg |
-|---|---|---|
-| Not training much | 0.8 to 1.2 g | 56 to 84 g |
-| Lifting, at maintenance or bulking | 1.6 to 2.2 g | 112 to 154 g |
-| Cutting and lifting | 1.8 to 2.4 g | 126 to 168 g |
+| You | A day, per kilo | Per pound | At 70 kg (154 lb) |
+|---|---|---|---|
+| Not training much | 0.8 to 1.2 g | 0.4 to 0.5 g | 56 to 84 g |
+| Lifting, at maintenance or bulking | 1.6 to 2.2 g | 0.7 to 1 g | 112 to 154 g |
+| Cutting and lifting | 1.8 to 2.4 g | 0.8 to 1.1 g | 126 to 168 g |
 
-0.8 g is the least that's advised for a healthy adult, not the best amount. If you have a lot of weight to lose, work from the weight you're aiming for instead, or the number gets needlessly high.
+0.8 g per kilo is the least that's advised for a healthy adult, not the best amount. If you have a lot of weight to lose, work from the weight you're aiming for instead, or the number gets needlessly high.
 
 > If you have kidney disease, ask your doctor before you eat more protein.
 
@@ -33,7 +33,7 @@ Protein builds and repairs muscle, and it keeps you full. If you only watch one 
 | Firm tofu, 150 g | 20 g | 200 |
 | Lentils, 200 g cooked | 18 g | 230 |
 
-Brands vary, so go by the package.
+150 g is a little over 5 oz. Brands vary, so go by the package.
 
 ## How to get there
 
@@ -52,6 +52,6 @@ You can get all you need. Have beans, lentils, tofu, tempeh, seitan and soy milk
 
 ![Protein, in Nutrition Plan](plan)
 
-Your goal sets it: 2.4 g per kilo on **Fast Cut**, 2.2 on **Cut**, 2.0 on **Slow Cut** and 1.8 on the rest. To change it, use `−` and `+` under **Protein** in **Nutrition Plan**. The scale there tells you what your amount is good for.
+Your goal sets it, per kilo or per pound by your [units](/guide/units-and-location/#units): 2.4 g per kilo on **Fast Cut**, 2.2 on **Cut**, 2.0 on **Slow Cut** and 1.8 on the rest. To change it, use `−` and `+` under **Protein** in **Nutrition Plan**. The scale there tells you what your amount is good for.
 
 In the evening, look at the protein left in your **Journal**. With Pro, you can ask Solv what to have for it.

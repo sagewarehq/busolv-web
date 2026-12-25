@@ -6,7 +6,7 @@ description: What a sudden kilo really is, how to weigh yourself, and how to see
 keywords: scale fluctuation water weight daily weigh in average trend overnight gained period salt sodium
 also: learn/when-your-weight-stalls, guide/body, learn/how-to-cut
 ---
-You can be a kilo or two heavier than yesterday without gaining any fat. To gain a kilo of fat overnight, you'd have to eat about 7,700 calories *on top of* what you use.
+You can be a kilo or two (2 to 4 lb) heavier than yesterday without gaining any fat. To gain a kilo of fat overnight, you'd have to eat about 7,700 calories *on top of* what you use, or 3,500 for a pound.
 
 ## What it is, then
 
@@ -41,7 +41,7 @@ If seeing a number every day upsets you, once or twice a week is fine too. So is
 | Sunday | 80.3 | 79.7 |
 | **Average** | **80.3** | **79.9** |
 
-Day by day, this looks like nothing is happening. Friday was even higher than the one before. But the average fell 0.4 kg, right on plan for a cut at 80 kg.
+Day by day, this looks like nothing is happening. Friday was even higher than the one before. But the average fell 0.4 kg (0.9 lb), right on plan for a cut at 80 kg.
 
 Compare one week with the next, and judge your plan after two or three.
 

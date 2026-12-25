@@ -12,9 +12,9 @@ You can't weigh a restaurant meal, and you don't have to. A fair guess is enough
 
 | Your hand | About | Roughly |
 |---|---|---|
-| Your palm | 100 g of cooked meat or fish | 150–250 cal |
+| Your palm | 100 g (3.5 oz) of cooked meat or fish | 150–250 cal |
 | Your fist | 1 cup of cooked rice or pasta | 200 cal |
-| Your cupped hand | 30 g of nuts or crisps | 160–180 cal |
+| Your cupped hand | 30 g (1 oz) of nuts or crisps | 160–180 cal |
 | Your thumb | 1 tablespoon of oil, butter or dressing | 100–120 cal |
 
 ## Then add some

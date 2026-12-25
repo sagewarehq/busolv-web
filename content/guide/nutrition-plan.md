@@ -14,15 +14,15 @@ Tap the clipboard to open it. Your calories, protein, carbs and fat are at the t
 
 Tap one of the seven goals, from **Fast Cut** to **Fast Bulk**. Each shows the calories it would give you, and the line below shows about where your weight would be in 12 weeks.
 
-| Goal | Body weight a week | Protein it suggests |
-|---|---|---|
-| Fast Cut | −0.75% | 2.4 g per kg |
-| Cut | −0.5% | 2.2 g per kg |
-| Slow Cut | −0.25% | 2.0 g per kg |
-| Maintain | Steady | 1.8 g per kg |
-| Slow Bulk | +0.25% | 1.8 g per kg |
-| Bulk | +0.5% | 1.8 g per kg |
-| Fast Bulk | +0.75% | 1.8 g per kg |
+| Goal | Body weight a week | Protein it suggests | Per pound |
+|---|---|---|---|
+| Fast Cut | −0.75% | 2.4 g per kg | 1.09 g |
+| Cut | −0.5% | 2.2 g per kg | 1 g |
+| Slow Cut | −0.25% | 2.0 g per kg | 0.91 g |
+| Maintain | Steady | 1.8 g per kg | 0.82 g |
+| Slow Bulk | +0.25% | 1.8 g per kg | 0.82 g |
+| Bulk | +0.5% | 1.8 g per kg | 0.82 g |
+| Fast Bulk | +0.75% | 1.8 g per kg | 0.82 g |
 
 ## Maintenance
 

@@ -40,9 +40,9 @@ Tap `Keep it here` on your goal, and change your plan to `Maintain`.
 
 | | |
 |---|---|
-| Each week | **0.25% of your weight.** At 80 kg, that's 0.2 kg |
+| Each week | **0.25% of your weight.** At 80 kg (176 lb), that's 0.2 kg (0.4 lb) |
 | Calories | About **220 a day more** than you use, at 80 kg |
-| Protein | **1.6 to 2.2 g** per kilo of your weight, every day |
+| Protein | **1.6 to 2.2 g** per kilo of your weight, or 0.7 to 1 g per pound, every day |
 | Lifting | **3 to 5 times** a week |
 | How long | **4 to 8 months** |
 

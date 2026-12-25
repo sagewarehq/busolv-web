@@ -19,7 +19,7 @@ also: learn/cut-bulk-or-maintain, guide/nutrition-plan, learn/when-your-weight-s
 
 Busolv uses the Katch–McArdle formula, which starts from your lean mass: your weight without the fat.
 
-| Step | For 80 kg at 25% body fat |
+| Step | For 80 kg (176 lb) at 25% body fat |
 |---|---|
 | Lean mass | 60 kg |
 | At rest: 370 + 21.6 × lean mass | 1,666 cal |
