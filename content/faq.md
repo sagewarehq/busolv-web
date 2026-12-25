@@ -38,11 +38,11 @@ Yes. Tap the clipboard in the bar to open your Nutrition Plan. Change your goal,
 
 ### Should I cut, bulk or maintain?
 
-Cut to lose fat, bulk to build muscle while you lift, and maintain if you're happy where you are or not sure yet. [Cut, bulk or maintain?](/learn/cut-bulk-or-maintain/) helps you choose, and there's a guide for each: [how to cut](/learn/how-to-cut/), [how to bulk](/learn/how-to-bulk/) and [how to maintain](/learn/how-to-maintain/).
+Cut to lose fat, bulk to build muscle while you lift, and maintain if you're happy where you are or not sure yet. [Which goal fits you?](/learn/cut-bulk-or-maintain/) helps you choose, and there's a guide for each: [how to cut](/learn/how-to-cut/), [how to bulk](/learn/how-to-bulk/) and [how to maintain](/learn/how-to-maintain/).
 
 ### Do I eat back the calories I burn?
 
-No. Your target already includes your usual activity. If you turn on `Count Activity`, Busolv shows what you burned, but your target stays the same. See [Apple Health](/guide/apple-health/).
+No. Your target already includes your usual activity. With `Count Activity` on, Busolv shows what you burned, but your target stays the same. See [Apple Health](/guide/apple-health/).
 
 ### I'm not losing weight. What's wrong?
 
@@ -88,7 +88,7 @@ Yes. It can save your calories, macros and weight to Health, and read weigh-ins 
 
 ### Is there an Apple Watch app?
 
-Yes. It shows what you have left today, and you can log food and water from it. See [Use Busolv on Apple Watch](/guide/apple-watch/).
+Yes. It shows what you have left today, and you can log food from it. See [Use Busolv on Apple Watch](/guide/apple-watch/).
 
 ### How do I delete my account and data?
 

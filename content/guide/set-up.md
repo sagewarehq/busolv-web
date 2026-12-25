@@ -26,7 +26,7 @@ You can connect Apple Health along the way, and it fills in what your iPhone alr
 
 ![Each goal, with its calories](setup)
 
-Pick **Cut** to lose fat steadily, **Maintain** to stay where you are, or **Slow Bulk** to build muscle. If you can't decide, start with **Maintain**: a couple of weeks of logging will tell you a lot, and you can change it at any time. [Cut, bulk or maintain?](/learn/cut-bulk-or-maintain/) goes through all seven.
+Pick **Cut** to lose fat steadily, **Maintain** to stay where you are, or **Slow Bulk** to build muscle. If you can't decide, start with **Maintain**: a couple of weeks of logging will tell you a lot, and you can change it at any time. [Which goal fits you?](/learn/cut-bulk-or-maintain/) goes through all seven.
 
 ## Your plan
 

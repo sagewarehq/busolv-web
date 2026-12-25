@@ -10,7 +10,7 @@ also: guide/body, guide/ai-photo
 
 ## Units
 
-Go to **Settings › Units of Measure** and pick `Metric` or `Imperial`. To mix them, such as pounds for your weight and grams for food, change the ones below. You can set body weight, height, tape measurements, food and drinks.
+Go to **Settings › Units of Measure** and pick `Metric` or `Imperial`. To mix them, such as pounds for your weight and grams for food, change the ones below. You can set body weight, height, tape measurements and food.
 
 Protein, carbs and fat are always in grams. What you've already logged keeps the numbers you typed.
 

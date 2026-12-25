@@ -12,7 +12,10 @@
 // The Markdown is a small part of it: ## and ###, paragraphs, "- " and "1. " lists, | tables |, **bold**, *italic*,
 // [links](/guide/…), `what to tap`, "> " for a note, and ![what it shows](journal) for assets/app/journal.webp, or
 // several of those on lines of their own to have them side by side.
-// Anything else stops the build, and so does a link to a page or a heading that isn't there.
+// And three drawn ones: !goals(Cut, Fast Cut) has the seven goals with the first picked and the others in reach,
+// !range(71 kg, 73 kg) has weeks inside a range, and !scale(rice = 180 g = Rice: 180 g; …) has kitchen scales side by
+// side, each with foods of assets/food/, what it reads and what it says under it. "none" is a scale with nothing on.
+// "### 1. Title" is a step, with its number in a circle. Anything else stops the build, and so does a link to a page or a heading that isn't there.
 
 import crypto from 'node:crypto'
 import fs from 'node:fs'
@@ -27,10 +30,19 @@ const SITES = {
     sections: ['Getting started', 'Logging food', 'Plan and progress', 'Solv and more', 'Settings and account'],
   },
   learn: {
-    name: 'Learn', heading: 'Eat for your goal', intro: 'How to count calories, cut, bulk and maintain, and how each is done in Busolv.',
-    sections: ['Counting calories', 'Cut, bulk or maintain', 'Food and your body'],
+    name: 'Learn', heading: 'Lose, gain or maintain weight', intro: 'How to do each one in Busolv.',
+    sections: ['Your goal', 'Counting calories', 'Weighing your food', 'Food and your body'],
   },
 }
+// The first page of Learn opens with these, after "Which goal fits you?".
+const CHOOSE = 'cut-bulk-or-maintain'
+const CARDS = [
+  { slug: 'how-to-cut', name: 'Lose weight', line: 'Eat a bit less than you use', icon: 'M9 14L20 25L26 19L39 33M39 23V33H29' },
+  { slug: 'how-to-bulk', name: 'Gain weight', line: 'Eat a bit more, and lift', icon: 'M9 34L20 23L26 29L39 15M39 25V15H29' },
+  { slug: 'how-to-maintain', name: 'Maintain weight', line: 'Stay in your range', icon: 'M9 24H39M15 17L8.5 24L15 31M33 17L39.5 24L33 31' },
+]
+// Setup's, for the made-up person in the screenshots.
+const GOALS = [['Fast Cut', '−0.6 kg/wk', '1,703'], ['Cut', '−0.4 kg/wk', '1,919'], ['Slow Cut', '−0.2 kg/wk', '2,135'], ['Maintain', 'hold weight', '2,351'], ['Slow Bulk', '+0.2 kg/wk', '2,567'], ['Bulk', '+0.4 kg/wk', '2,783'], ['Fast Bulk', '+0.6 kg/wk', '2,999']]
 // Written by hand; only their footer is the build's.
 const BY_HAND = ['index.html', 'support/index.html', 'privacy-policy/index.html', 'terms-of-use/index.html']
 
@@ -64,6 +76,10 @@ const inline = (s) => esc(curly(s))
 function table(lines) {
   const rows = lines.map((l) => l.replace(/^\||\|$/g, '').split('|').map((c) => inline(c.trim())))
   const [head, , ...body] = rows
+  // One with no names for its columns starts at its rows.
+  if (head.every((c) => !c)) return `<div class="table"><table class="facts"><tbody>
+${body.map(([name, ...cells]) => `<tr><th scope="row">${name}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div>`
   return `<div class="table"><table><thead><tr>${head.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>
 ${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>`
@@ -78,10 +94,42 @@ function picture([, caption, name], where) {
   return `<figure class="${width < height ? 'shot' : 'part'}"><img src="/${file}" alt="" width="${width}" height="${height}" loading="lazy"><figcaption>${inline(caption)}</figcaption></figure>`
 }
 
+// MARK: Drawn ones
+
+function goals(names, where) {
+  const [picked, ...near] = names.split(',').map((n) => n.trim())
+  for (const n of [picked, ...near]) if (!GOALS.some(([name]) => name === n)) throw new Error(`${where}: no goal "${n}"`)
+  return `<figure class="goals"><ul>${GOALS.map(([n, rate, kcal]) => `<li${n === picked ? ' class="on"' : near.includes(n) ? ' class="near"' : ''}><b>${n}</b><span>${rate}</span><b>${kcal} cal</b></li>`).join('')}</ul><figcaption>Example: someone who weighs 78.5 kg. Yours will differ.</figcaption></figure>`
+}
+
+function range(ends) {
+  const [least, most] = ends.split(',').map((e) => e.trim())
+  const weeks = [48, 36, 30, 40, 54, 50, 38, 32, 42, 53, 44, 39]
+  return `<figure class="range"><svg viewBox="0 0 330 82" role="img" aria-label="Twelve weekly averages, all between ${least} and ${most}"><rect y="8" width="274" height="66" rx="10"/>${weeks.map((y, i) => `<circle cx="${16 + i * 22}" cy="${y}" r="4.5"/>`).join('')}<text x="282" y="18">${most}</text><text x="282" y="74">${least}</text></svg><figcaption>Each dot is a week’s average, all in range</figcaption></figure>`
+}
+
+function scales(text, where) {
+  return `<div class="scales">${text.split(';').map((one) => {
+    const [foods, ...rest] = one.split('=').map((s) => s.trim())
+    // What it reads can be left out, for a step away from the scale.
+    const [reads, caption] = rest.length > 1 ? [rest[0], rest.slice(1).join(' = ')] : ['', rest[0]]
+    if (!caption) throw new Error(`${where}: a scale needs a caption: ${one}`)
+    const icons = foods.split(' ').filter((f) => f !== 'none').map((f) => {
+      if (!fs.existsSync(path.join(ROOT, `assets/food/${f}.svg`))) throw new Error(`${where}: no assets/food/${f}.svg`)
+      return `<img src="/assets/food/${f}.svg" alt="" width="48" height="48">`
+    }).join('')
+    return `<figure><div class="on-it">${icons}</div><div class="scale"><b>${esc(reads) || '&nbsp;'}</b></div><figcaption>${inline(caption.replace(/(\d) g\b/g, '$1\u00a0g'))}</figcaption></figure>`
+  }).join('')}</div>`
+}
+
 function markdown(text, where) {
   return text.trim().split(/\n{2,}/).map((block) => {
     const lines = block.split('\n')
     const every = (re) => lines.every((l) => re.test(l))
+    const drawn = block.match(/^!(goals|range|scale)\((.+)\)$/)
+    if (drawn) return { goals, range, scale: scales }[drawn[1]](drawn[2], where)
+    const step = block.match(/^### (\d+)\. (.+)$/)
+    if (step) return `<h3 class="step" id="${slugify(step[2])}"><span>${step[1]}</span>${inline(step[2])}</h3>`
     const h = block.match(/^(##+) (.+)$/)
     if (h && lines.length === 1) return `<h${h[1].length} id="${slugify(h[2])}">${inline(h[2])}</h${h[1].length}>`
     // Several together stand side by side.
@@ -155,7 +203,7 @@ ${ANALYTICS}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
-    <meta name="theme-color" content="#7653f6">
+    <meta name="theme-color" content="${here === 'learn' ? '#000000' : '#7653f6'}">
     <link rel="canonical" href="${ORIGIN}${url}">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -170,7 +218,7 @@ ${ANALYTICS}
     <link rel="stylesheet" href="/assets/docs.css?v=${CSS}">
     <script src="/assets/docs.js?v=${JS}" defer></script>${crumbs.length ? `\n    <script type="application/ld+json">${JSON.stringify(trail)}</script>` : ''}
 </head>
-<body>
+<body${here === 'learn' ? ' class="learn"' : ''}>
     <a class="skip" href="#main">Skip to content</a>
     <header>
         <div class="icons" aria-hidden="true"></div>
@@ -196,6 +244,35 @@ const SEARCH = (what) => `<div class="search" role="search"><input type="search"
 
 // MARK: Pages
 
+const CHEVRON = '<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>'
+const row = (a) => `<li><a class="row" href="${a.url}"><span><strong>${esc(a.title)}</strong><small>${esc(a.description)}</small></span>${CHEVRON}</a></li>`
+
+/** The three goals first, then everything else. */
+function learnHome(list, sections, other) {
+  const by = (slug) => {
+    const a = list.find((one) => one.slug === slug)
+    if (!a) throw new Error(`content/learn/${slug}.md: the first page of Learn opens with it`)
+    return a
+  }
+  const first = [CHOOSE, ...CARDS.map((c) => c.slug)]
+  const [goal, ...rest] = sections
+  const [width, height] = webpSize('assets/app/goallist.webp')
+  return `    <main id="main" class="cards-home">
+<div id="${slugify(goal)}">
+<a class="banner" href="${by(CHOOSE).url}"><span><strong>${esc(by(CHOOSE).title)}</strong><small>Find yours</small></span><img src="/assets/app/goallist.webp" alt="" width="${width}" height="${height}"></a>
+<div class="cards">
+${CARDS.map((c) => `<a class="card" href="${by(c.slug).url}"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="${c.icon}"/></svg><span><strong>${c.name}</strong><small>${c.line}</small></span>${CHEVRON}</a>`).join('\n')}
+</div>
+<ul class="rows">${list.filter((a) => a.section === goal && !first.includes(a.slug)).map(row).join('\n')}</ul>
+</div>
+${rest.map((s) => `<section><h2 id="${slugify(s)}">${s}</h2><ul class="rows">
+${list.filter((a) => a.section === s).map(row).join('\n')}
+</ul></section>`).join('\n')}
+<aside class="get"><p><strong>Get Busolv</strong><small>These steps are for Busolv 2.0 on iPhone. Android looks different.</small></p><a href="/">Get the app</a></aside>
+<p class="other">${other[1]} <a href="${other[0]}">${other[2]}</a>.</p>
+    </main>`
+}
+
 const pages = []
 const put = (file, url, html) => {
   write(file, html)
@@ -207,14 +284,14 @@ for (const [site, { name, heading, intro, sections }] of Object.entries(SITES)) 
   // What was built from an article that's gone goes too.
   fs.rmSync(path.join(ROOT, site), { recursive: true, force: true })
 
-  const other = site === 'guide' ? ['/learn/', 'New to counting calories?', 'Learn how to count, cut, bulk and maintain'] : ['/guide/', 'Looking for something in the app?', 'The Guide goes through every screen']
+  const other = site === 'guide' ? ['/learn/', 'New to counting calories?', 'Learn how to lose, gain or maintain weight'] : ['/guide/', 'Looking for something in the app?', 'The Guide goes through every screen']
   put(`${site}/index.html`, `/${site}/`, page({
     url: `/${site}/`, title: `${heading} - Busolv`, description: intro, here: site,
     main: {
       hero: `<h1>${heading}</h1>
             <p>${intro}</p>
             ${SEARCH('Search the guides')}`,
-      body: `    <main id="main" class="home">
+      body: site === 'learn' ? learnHome(list, sections, other) : `    <main id="main" class="home">
 ${sections.map((s) => `<section><h2 id="${slugify(s)}">${s}</h2><ul>
 ${list.filter((a) => a.section === s).map((a) => `<li><a href="${a.url}"><strong>${esc(a.title)}${badge(a)}</strong><span>${esc(a.description)}</span></a></li>`).join('\n')}
 </ul></section>`).join('\n')}

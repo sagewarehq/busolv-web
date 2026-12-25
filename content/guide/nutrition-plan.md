@@ -2,7 +2,7 @@
 title: Your Nutrition Plan
 section: Plan and progress
 order: 10
-description: Change your goal, maintenance, protein and water, and see how your targets are worked out.
+description: Change your goal, maintenance and protein, and see how your targets are worked out.
 keywords: calories target macros change goal maintenance tdee bmr formula activity manual protein per kg history edit calories
 also: learn/cut-bulk-or-maintain, learn/maintenance-calories, guide/goals
 ---

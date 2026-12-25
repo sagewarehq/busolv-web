@@ -15,13 +15,13 @@ Go to **Settings › Apple Health** and tap `Connect Apple Health`. Then choose 
 | Food, under **Saved to Health** | Sends each day's calories, protein, carbs and fat |
 | Weight and Body Fat, under **Saved to Health** | Sends the weigh-ins you log in Busolv |
 | Weight and Body Fat, under **Read from Health** | Brings in weigh-ins from a smart scale or another app |
-| `Count Activity` | Shows the calories you burn, such as from Apple Watch |
+| `Count Activity` | Shows the calories you burn, such as from Apple Watch. It's on already |
 
 `Save Past Days Now` sends the days from before you connected. You can do it again without counting anything twice.
 
 ## How activity counts
 
-With `Count Activity` on, the Journal has a card for what you burned, and your net calories use it in place of your plan's estimate.
+The Journal has an **Activity** card for what you burned, and your net calories use it in place of your plan's estimate. If the card says `Connect Apple Health`, tap it and allow **Active Energy** and **Workouts**. To hide it, turn off `Count Activity`.
 
 **Your target stays the same however much you move.** Your plan already includes your usual activity. If exercise calories were added on top, you'd count them twice.
 

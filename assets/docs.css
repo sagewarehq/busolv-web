@@ -142,3 +142,83 @@ footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 2
 footer a { color: #fff; text-decoration: none; padding: 8px 0; }
 footer a:hover { text-decoration: underline; }
 footer a:focus-visible { outline-color: #fff; }
+
+/* Steps, and what's drawn: the goals, a range and kitchen scales. */
+.step { display: flex; gap: 12px; clear: right; margin-top: 30px !important; }
+.step span { flex: none; width: 32px; height: 32px; margin-top: -2px; border-radius: 50%; background: var(--purple); color: #fff; font: 800 16px/32px var(--round); text-align: center; }
+.facts th { width: 116px; padding-right: 12px; font-size: 16px; font-weight: 500; }
+.goals, .range { max-width: 440px; margin: 4px 0 24px; }
+.goals ul { list-style: none; margin: 0; padding: 0; }
+.goals li { display: grid; grid-template-columns: 1fr 78px 82px; gap: 8px; align-items: center; margin: 0 0 5px; padding: 8px 14px; border-radius: 12px; background: #17161d; color: #9b98a7; font-size: 15px; }
+.goals li span { font-size: 13px; white-space: nowrap; }
+.goals li b:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.goals .near { color: #f4f3f8; }
+.goals .on { background: #2a2147; color: #fff; box-shadow: inset 0 0 0 1.5px #a78fff; }
+.goals figcaption, .range figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--quiet); }
+.range svg { display: block; width: 100%; height: auto; padding: 14px; border-radius: 18px; background: #17161d; }
+.range rect { fill: #2a2147; }
+.range circle { fill: #a78fff; }
+.range text { fill: #f4f3f8; font-size: 13px; font-weight: 600; }
+.scales { display: flex; gap: 10px; max-width: 520px; margin: 4px 0 24px; }
+.scales figure { flex: 1; min-width: 0; margin: 0; padding: 14px 8px 12px; border-radius: 18px; background: #17161d; text-align: center; }
+.on-it { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; height: 88px; }
+.on-it img { width: 44px; height: 44px; image-rendering: pixelated; }
+.on-it img:only-child { width: 60px; height: 60px; }
+.scale { margin: 0 auto; max-width: 104px; padding: 7px 4px 8px; border-top: 5px solid #c9c7d2; border-radius: 4px 4px 12px 12px; background: #2a2a34; }
+.scale b { display: block; margin: 0 8px; border-radius: 6px; background: #000; color: #b9ecce; font-size: 14px; line-height: 24px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scales figcaption { margin-top: 10px; color: #f4f3f8; font-size: 14px; line-height: 1.35; text-wrap: balance; }
+
+/* Learn has the app's own look: black, with its panels. */
+.learn { --link: #a78fff; --soft: #2a2147; --line: #2a2a34; --quiet: #a8a5b4; --panel: #17161d; background: #000; color: #f4f3f8; color-scheme: dark; }
+.learn a:focus-visible, .learn summary:focus-visible, .learn .search input:focus-visible { outline-color: var(--link); }
+.learn header { background: #000; }
+.learn .icons { display: none; }
+.learn .app { background: var(--purple); }
+.learn .top nav a.here { background: var(--panel); }
+.learn .title { padding: 12px 24px 14px; }
+.learn .title p { color: var(--quiet); font-size: 18px; font-weight: 400; }
+.learn .search { margin-top: 20px; }
+.learn .search input { height: 54px; padding-left: 48px; color: inherit; background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a5b4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") 16px 50% / 22px no-repeat; }
+.learn .results { background: #2a2a34; color: inherit; box-shadow: 0 16px 40px #000; }
+.learn .results a, .learn .results p { color: inherit; }
+.learn .side a { color: #d9d6e3; }
+.learn .side a[aria-current] { color: #fff; }
+.learn .tap { color: #cbbcff; }
+.learn footer { border-top: 1px solid var(--line); }
+.cards-home { max-width: 728px; margin: 0 auto; padding: 0 24px 64px; }
+.cards-home strong, .cards-home small { display: block; }
+.cards-home small { color: var(--quiet); font-size: 15px; line-height: 1.35; }
+.cards-home h2 { font: 800 23px/1.25 var(--round); margin: 40px 0 14px; }
+.banner { position: relative; display: block; height: 176px; overflow: hidden; border-radius: 22px; background: var(--purple); color: #fff !important; text-decoration: none; isolation: isolate; }
+.banner::before { content: ""; position: absolute; inset: -60%; z-index: -1; opacity: 0.2; background: url(pattern.svg) 0 0 / 270px 216px; transform: rotate(-14deg); }
+.banner span { position: absolute; left: 20px; top: 24px; width: 42%; }
+.banner strong { font: 800 24px/1.12 var(--round); }
+.banner small { margin-top: 8px; color: #fff; font-weight: 600; }
+.banner img { position: absolute; right: 16px; top: 26px; width: 47%; max-width: 300px; height: auto; border: 5px solid #000; border-radius: 24px; background: #000; }
+.cards { display: grid; gap: 12px; margin-top: 12px; }
+.card, .row { display: flex; align-items: center; gap: 16px; background: var(--panel); color: inherit !important; text-decoration: none; }
+.card { min-height: 106px; padding: 18px; border-radius: 22px; }
+.card span, .row span { flex: 1; min-width: 0; }
+.card strong { font: 800 23px/1.2 var(--round); }
+.card small { margin-top: 3px; font-size: 16px; }
+.card:hover, .row:hover { background: #201f28; }
+.ico { flex: none; width: 62px; height: 62px; border-radius: 17px; background: var(--soft); fill: none; stroke: var(--link); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.chev { flex: none; width: 9px; fill: none; stroke: #77748a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.rows { list-style: none; display: grid; gap: 8px; margin: 12px 0 0; padding: 0; }
+.row { min-height: 68px; padding: 12px 18px; border-radius: 18px; }
+.row strong { font-size: 17px; font-weight: 650; line-height: 1.3; }
+.row small { margin-top: 2px; }
+.get { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding: 18px; border-radius: 22px; background: var(--panel); }
+.get p { flex: 1; margin: 0; }
+.get small { margin-top: 3px; }
+.get > a { flex: none; padding: 14px 18px; border-radius: 999px; background: var(--purple); color: #fff; font-weight: 700; font-size: 15px; line-height: 1; text-decoration: none; }
+@media (min-width: 680px) { .banner { height: 220px; } .banner span { left: 32px; top: 40px; } .banner strong { font-size: 34px; } .banner img { right: 32px; width: 44%; } }
+@media (max-width: 620px) {
+    .learn .top { flex-wrap: nowrap; padding: 14px 20px 6px; }
+    .learn .mark { width: 104px; }
+    .learn .top nav { order: 0; width: auto; margin: 0 -8px 0 auto; gap: 0; }
+    .learn .top nav a { padding: 8px 10px; font-size: 16px; }
+    .learn .app { display: none; }
+    .learn .title { padding: 10px 20px 14px; }
+    .cards-home { padding: 0 20px 48px; }
+}

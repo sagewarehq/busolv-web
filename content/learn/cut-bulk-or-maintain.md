@@ -1,25 +1,27 @@
 ---
-title: Cut, bulk or maintain?
-section: Cut, bulk or maintain
+title: Which goal fits you?
+section: Your goal
 order: 10
-description: What each one means, which one fits you, and how fast to go.
-keywords: goal cutting bulking recomp body recomposition lean bulk slow cut choose which should i
+description: Find the line that sounds like you, and how fast to go. You can change it any time.
+keywords: goal cut bulk maintain cutting bulking recomp body recomposition lean bulk slow cut choose which should i
 also: learn/how-to-cut, learn/how-to-bulk, learn/how-to-maintain
 ---
+| If this is you | Start with |
+|---|---|
+| You want to lose fat | [Lose weight](/learn/how-to-cut/), with **Cut** |
+| You're new to lifting, with some fat to lose | [Lose weight](/learn/how-to-cut/), with **Slow Cut** |
+| You're fairly lean and want more muscle | [Gain weight](/learn/how-to-bulk/), with **Slow Bulk** |
+| You're underweight | [Gain weight](/learn/how-to-bulk/), with **Slow Bulk** or **Bulk** |
+| You've been cutting for months and you're worn out | [Maintain](/learn/how-to-maintain/) for a while |
+| You're new to counting, or not sure | [Maintain](/learn/how-to-maintain/) for two or three weeks |
+
+## Cut, bulk and maintain
+
+These are Busolv's names for the three.
+
 - **To cut** is to eat below your maintenance, so you lose fat.
 - **To bulk** is to eat above it while you lift, so you gain muscle.
 - **To maintain** is to eat about as much as you use.
-
-## Which one fits you?
-
-| If this is you | Start with |
-|---|---|
-| You want to lose fat | Cut |
-| You're new to lifting, with some fat to lose | Slow Cut |
-| You're fairly lean and want more muscle | Slow Bulk |
-| You're underweight | Slow Bulk or Bulk |
-| You've been cutting for months and you're worn out | Maintain |
-| You're new to counting, or not sure | Maintain, for two or three weeks |
 
 ## Can you do both at once?
 
@@ -45,7 +47,7 @@ Slower is easier to live with. A fast cut costs you more hunger and possibly mus
 
 > **Check with a doctor or dietitian first** if you're under 18, pregnant or breastfeeding, have a medical condition, or have had an eating disorder. Don't cut if you're already underweight.
 
-## In Busolv
+## Pick it in Busolv
 
 ![The seven goals, as setup shows them](setup)
 

@@ -24,9 +24,9 @@ Tap a day in the strip to open it. The ring under each one shows how close you g
 
 The day is split into **Breakfast**, **Lunch**, **Snacks**, **Dinner** and **Supplements**. Tap a meal to add to it. Tap a food or a plate to see it or change it.
 
-## Water and activity
+## Activity
 
-Water sits above your meals: see [Track water](/guide/water/). If you count activity from Apple Health, there's a card for what you burned too: see [Apple Health](/guide/apple-health/).
+The card above your meals is what you burned, from Apple Health. Tap it for the hours and your workouts. See [Apple Health](/guide/apple-health/).
 
 ## Your streak
 

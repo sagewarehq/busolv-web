@@ -10,12 +10,12 @@ Marketing site for Busolv, an AI calorie counter app (iOS + Android). Static HTM
 - `content/` — **the source of the Guide, Learn and the FAQ**: `guide/<slug>.md`, `learn/<slug>.md`, `faq.md`
 - `build.mjs` — writes `guide/`, `learn/`, `faq.html`, `assets/search.json`, `sitemap.xml` and every page's footer. Never edit those by hand
 - `guide/` — how to use the iPhone and Watch app, a page a task (served at `/guide/<slug>/`)
-- `learn/` — counting calories, cutting, bulking, maintaining and nutrition, each with how it's done in Busolv
+- `learn/` — losing, gaining and maintaining weight, counting calories, weighing food and nutrition, each with how it's done in Busolv. Its first page opens with the three goals (`CARDS` in `build.mjs`)
 - `faq.html` — short answers that link to the Guide and Learn. Keep its address: the apps and search engines have it
 - `support/index.html` — help and contact (served at `/support/`), the App Store listing's support link
 - `privacy-policy/index.html` — privacy policy (served at `/privacy-policy/`)
 - `terms-of-use/index.html` — terms of service (served at `/terms-of-use/`)
-- `assets/` — logo, `pattern.svg` (the tiled food icons, from Lucide, ISC licence), favicons, `docs.css` and `docs.js` (the built pages), `app/` (screenshots for the Guide), `og.png` (link preview), App Store / Google Play badges. The screenshots and `busolv-icon-logo.png` aren't used by a page
+- `assets/` — logo, `pattern.svg` (the tiled food icons, from Lucide, ISC licence), favicons, `docs.css` and `docs.js` (the built pages), `app/` (screenshots for the Guide and Learn), `food/` (pixel foods, from `food-pixels/out/`), `og.png` (link preview), App Store / Google Play badges. The screenshots and `busolv-icon-logo.png` aren't used by a page
 - `.nojekyll` — tells GitHub Pages to serve the folder as it is, and not build `content/` into pages
 - `sitemap.xml` — every page, written by the build
 - `f2a72ccb9b854dc78ee29edfa9059fcf.txt` — IndexNow key file (key: `f2a72ccb9b854dc78ee29edfa9059fcf`)
@@ -29,6 +29,7 @@ Every page carries, right after `<head>`: GA4 (`gtag.js`, ID `G-LW1SLTFTGT`) the
 The pages written by hand (`index.html`, `support/`, `privacy-policy/`, `terms-of-use/`) are self-contained: CSS in a `<style>` block, no JS beyond analytics. Their header is duplicated and has to be changed in each. Their footer is the build's. The built pages share `assets/docs.css` and `assets/docs.js`.
 
 - The brand purple is `#7653f6`, with white on it. `pattern.svg` drifts behind the landing page and every header, and stands still with Reduce Motion.
+- Learn is black, like the app (`.learn` in `docs.css`). The Guide and FAQ are white with a purple header.
 - Policy pages live in subdirectories (`privacy-policy/`, `terms-of-use/`, `support/`) so links are clean paths, not `.html` files — keep that pattern for new policy-style pages.
 - App Store / Google Play URLs are hardcoded in `index.html`'s badge links — no config file.
 
@@ -41,6 +42,8 @@ The pages written by hand (`index.html`, `support/`, `privacy-policy/`, `terms-o
 - **It describes the iPhone and Apple Watch app, 2.0.0 and later,** and was checked against `busolv-ios/`. When a screen or a label changes, change its article. Android isn't covered.
 - **Use the app's own words** for anything to tap, in `backticks`.
 - **Name no prices,** as the App Store listing doesn't. They change with the offer.
+- A goal's article has the steps in the app first, then what to aim for and what to do if it isn't working.
+- The numbers in `GOALS` in `build.mjs` are the setup screenshot's. Change them together.
 - Learn is general advice, not medical. Articles on eating less or fasting say who should ask a doctor first.
 - Removing or renaming an article breaks its address. The host has no redirects.
 - Screenshots are of the made-up day in the App Store ones, `busolv-ios/docs/app-store/src/screens/`. A new one should have the same day: `cwebp -q 82 -resize 660 0 <name>.png -o assets/app/<name>.webp`.

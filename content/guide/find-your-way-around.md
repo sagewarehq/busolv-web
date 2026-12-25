@@ -21,7 +21,7 @@ Busolv has one bar at the bottom of the screen, and a round `+` beside it.
 
 | Section | What's in it |
 |---|---|
-| Journal | Your meals, water and totals, a day at a time |
+| Journal | Your meals, activity and totals, a day at a time |
 | Nutrition Plan | Your goal, and the targets that come from it |
 | Ask Solv | Your AI nutrition coach |
 | Goals | A weight or body fat to reach or stay around |
@@ -35,4 +35,4 @@ Busolv has one bar at the bottom of the screen, and a round `+` beside it.
 
 ## The + button
 
-Tap `+` from anywhere for the three things you'll do most: `Log Food`, `Log Water` and `Log Weight`. You can also press it, slide to the one you want and let go.
+Tap `+` from anywhere for the two things you'll do most: `Log Food` and `Log Weight`. You can also press it, slide to the one you want and let go.

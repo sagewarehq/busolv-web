@@ -1,6 +1,6 @@
 ---
 title: What to do when your weight stalls
-section: Cut, bulk or maintain
+section: Your goal
 order: 50
 description: Why the scale stops moving on a cut, and what to check before you eat less.
 keywords: can't lose weight plateau stuck not losing weight stall metabolism starvation mode deficit not working
