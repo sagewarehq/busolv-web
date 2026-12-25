@@ -1,4 +1,4 @@
-// Builds the Guide (/guide/), Learn (/learn/), the FAQ (/faq.html), sitemap.xml and every page's footer.
+// Builds the Guide (/guide/), Learn (/learn/), the FAQ (/faq.html), the health disclaimer, 404.html, sitemap.xml and every page's footer.
 //
 //   node build.mjs
 //
@@ -26,11 +26,11 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url))
 const ORIGIN = 'https://busolv.app'
 const SITES = {
   guide: {
-    name: 'Guide', heading: 'How to use Busolv', intro: 'Every screen of the iPhone and Apple Watch app, one task at a time.',
+    name: 'Guide', heading: 'How to use Busolv', intro: 'Every screen of Busolv 2.0 on iPhone and Apple Watch, one task at a time.',
     sections: ['Getting started', 'Logging food', 'Plan and progress', 'Solv and more', 'Settings and account'],
   },
   learn: {
-    name: 'Learn', heading: 'Lose, gain or maintain weight', intro: 'How to do each one in Busolv.',
+    name: 'Learn', heading: 'Lose, gain or maintain weight', intro: 'Busolv is a calorie and nutrition tracking app. Here’s how to do each one with it.',
     sections: ['Your goal', 'Counting calories', 'Weighing your food', 'Food and your body'],
   },
 }
@@ -191,7 +191,7 @@ const ANALYTICS = read('index.html').match(/<!-- Google tag[\s\S]*?(?=\s*<meta c
 if (!ANALYTICS) throw new Error('index.html: no analytics to copy')
 const [CSS, JS] = [version('assets/docs.css'), version('assets/docs.js')]
 
-function page({ url, title, description, here, crumbs = [], main, isDocs = false }) {
+function page({ url, title, description, here, crumbs = [], main, isDocs = false, isMissing = false }) {
   const link = (href, name, key) => `<a href="${href}"${here === key ? ' class="here"' : ''}>${name}</a>`
   const trail = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + to })) }
   return `<!DOCTYPE html>
@@ -204,7 +204,7 @@ ${ANALYTICS}
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
     <meta name="theme-color" content="${here === 'learn' ? '#000000' : '#7653f6'}">
-    <link rel="canonical" href="${ORIGIN}${url}">
+    ${isMissing ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ORIGIN}${url}">`}
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -273,6 +273,15 @@ ${list.filter((a) => a.section === s).map(row).join('\n')}
     </main>`
 }
 
+// Where an article says how to do it in the app, which app that is.
+const STEPS = /<h2 id="(?:(?:do|pick)-it-)?in-busolv">.*<\/h2>/
+const VERSION = '<p class="version">These steps are for Busolv 2.0 on iPhone.</p>'
+function withVersion(a) {
+  if (!STEPS.test(a.body)) throw new Error(`${a.url}: needs "## In Busolv", "## Do it in Busolv" or "## Pick it in Busolv"`)
+  return a.body.replace(STEPS, (h) => `${h}\n${VERSION}`)
+}
+const GET = '<aside class="get"><p><strong>Do it with Busolv</strong><small>Busolv works out your daily calories, then adds up what you eat.</small></p><a href="/">Get the app</a></aside>'
+
 const pages = []
 const put = (file, url, html) => {
   write(file, html)
@@ -314,9 +323,9 @@ ${sidebar(a)}
 <p class="crumb"><a href="/${site}/">${name}</a> › <a href="/${site}/#${slugify(a.section)}">${a.section}</a></p>
 <h1>${esc(a.title)}${badge(a)}</h1>
 <p class="lede">${esc(a.description)}</p>
-${a.body}
+${site === 'learn' ? withVersion(a) : a.body}
 ${a.also.length ? `<h2 id="read-next">Read next</h2>\n<ul class="next">${a.also.map((k) => find(k, a)).map((n) => `<li><a href="${n.url}">${esc(n.title)}</a>${badge(n)}<br>${esc(n.description)}</li>`).join('\n')}</ul>` : ''}
-</article>
+${site === 'learn' ? `${GET}\n` : ''}</article>
 <nav class="pager" aria-label="Previous and next">${before ? `<a href="${before.url}"><small>Previous</small>${esc(before.title)}</a>` : '<span></span>'}${after ? `<a class="on" href="${after.url}"><small>Next</small>${esc(after.title)}</a>` : ''}</nav>
 <p class="help">Didn’t find your answer? See the <a href="/faq.html">FAQ</a>, or <a href="/support/">contact support</a>.</p>
 </main></div>`,
@@ -340,6 +349,29 @@ put('faq.html', '/faq.html', page({
 ${topics.map((t) => `<h2 id="${slugify(t.name)}">${inline(t.name)}</h2>
 ${t.questions.map(({ q, a }) => `<details id="${slugify(q)}"><summary>${inline(q)}</summary><div>${a}</div></details>`).join('\n')}`).join('\n')}
 <p class="other">Still stuck? <a href="/support/">Contact support</a>, or look in the <a href="/guide/">Guide</a>.</p>
+    </main>`,
+  },
+}))
+
+// The App Store listing links to it.
+put('health-disclaimer/index.html', '/health-disclaimer/', page({
+  url: '/health-disclaimer/', title: 'Health disclaimer - Busolv',
+  description: 'Busolv gives general information and estimates. It is not medical advice.',
+  main: {
+    hero: '<h1>Health disclaimer</h1>',
+    body: `    <main id="main" class="plain">
+<p>Busolv gives general information and estimates. It is not medical advice, and it does not diagnose or treat any condition. AI estimates can be wrong, so check them if accuracy matters to your health. Talk to a doctor or dietitian before changing your diet, especially if you have a medical condition, are pregnant, or have a history of disordered eating.</p>
+    </main>`,
+  },
+}))
+
+// GitHub Pages shows it for an address that isn't there. It isn't in the sitemap.
+write('404.html', page({
+  url: '/404.html', title: 'This page isn’t here - Busolv', description: 'Try the Guide, Learn, the FAQ or Support.', isMissing: true,
+  main: {
+    hero: '<h1>This page isn’t here</h1>',
+    body: `    <main id="main" class="plain">
+<p>Try the <a href="/guide/">Guide</a>, <a href="/learn/">Learn</a>, the <a href="/faq.html">FAQ</a> or <a href="/support/">Support</a>.</p>
     </main>`,
   },
 }))

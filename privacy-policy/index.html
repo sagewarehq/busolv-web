@@ -46,7 +46,11 @@
         }
         @keyframes drift { to { background-position: 0 216px; } }
         @media (prefers-reduced-motion: reduce) { header::before { animation: none; } }
-        .top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; }
+        .top { position: relative; display: flex; align-items: center; gap: 12px 28px; padding: 18px 24px; }
+        .top nav { display: flex; gap: 4px; margin-right: auto; }
+        .top nav a { color: #fff; text-decoration: none; font-weight: 700; padding: 8px 12px; border-radius: 999px; }
+        .top nav a:hover { text-decoration: underline; }
+        @media (max-width: 620px) { .top { flex-wrap: wrap; justify-content: space-between; padding: 16px 20px; } .top nav { order: 3; width: 100%; margin: 0 -12px; } }
         .mark { width: 124px; height: auto; display: block; }
         .app { background: #000; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1; padding: 14px 18px; border-radius: 999px; }
         .title { position: relative; max-width: 728px; margin: 0 auto; padding: 36px 24px 44px; }
@@ -71,6 +75,7 @@
     <header>
         <div class="top">
             <a href="../index.html"><img class="mark" src="../assets/busolv-logo-white.svg" alt="Busolv" width="588" height="154"></a>
+            <nav aria-label="Main"><a href="/guide/">Guide</a><a href="/learn/">Learn</a><a href="/faq.html">FAQ</a></nav>
             <a class="app" href="../index.html">Get the app</a>
         </div>
         <div class="title">

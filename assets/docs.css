@@ -212,13 +212,14 @@ footer a:focus-visible { outline-color: #fff; }
 .get p { flex: 1; margin: 0; }
 .get small { margin-top: 3px; }
 .get > a { flex: none; padding: 14px 18px; border-radius: 999px; background: var(--purple); color: #fff; font-weight: 700; font-size: 15px; line-height: 1; text-decoration: none; }
+article .get p { margin: 0; }
+article .get small { display: block; color: var(--quiet); font-size: 15px; line-height: 1.35; }
+article .get > a { color: #fff; }
+.version { color: var(--quiet); font-size: 16px; }
+.plain { max-width: 728px; margin: 0 auto; padding: 32px 24px 56px; }
 @media (min-width: 680px) { .banner { height: 220px; } .banner span { left: 32px; top: 40px; } .banner strong { font-size: 34px; } .banner img { right: 32px; width: 44%; } }
 @media (max-width: 620px) {
-    .learn .top { flex-wrap: nowrap; padding: 14px 20px 6px; }
-    .learn .mark { width: 104px; }
-    .learn .top nav { order: 0; width: auto; margin: 0 -8px 0 auto; gap: 0; }
-    .learn .top nav a { padding: 8px 10px; font-size: 16px; }
-    .learn .app { display: none; }
+    .learn .top { padding: 14px 20px 6px; }
     .learn .title { padding: 10px 20px 14px; }
     .cards-home { padding: 0 20px 48px; }
 }

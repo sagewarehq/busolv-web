@@ -48,7 +48,7 @@ Tap `Keep it here` on your goal, and change your plan to `Maintain`.
 |---|---|
 | Each week | **0.5% of your weight.** At 80 kg, that's 0.4 kg |
 | Calories | About **440 a day less** than you use, at 80 kg |
-| Protein | **1.6 to 2.4 g** per kilo of your weight, every day |
+| Protein | **1.8 to 2.4 g** per kilo of your weight, every day |
 | How long | **8 to 16 weeks** |
 
 If you have a lot to lose you can go somewhat faster. If you're already lean, go slower.
@@ -68,7 +68,7 @@ Compare this week's average with last week's. The first week often drops fast. M
 
 ## Eat plenty of protein
 
-Have **1.6 to 2.4 g per kilo** of your weight. It helps you keep muscle, and it fills you up. Get this right before you worry about carbs and fat. See [How much protein you need](/learn/protein/).
+Have **1.8 to 2.4 g per kilo** of your weight. It helps you keep muscle, and it fills you up. Get this right before you worry about carbs and fat. See [How much protein you need](/learn/protein/).
 
 ## Keep lifting
 

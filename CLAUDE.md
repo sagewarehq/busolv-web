@@ -8,10 +8,11 @@ Marketing site for Busolv, an AI calorie counter app (iOS + Android). Static HTM
 
 - `index.html` — landing page: one purple screen with the logo, a line, both store badges and links, after Superfit's (`sagewarehq/superfit`, `superfit-www/`)
 - `content/` — **the source of the Guide, Learn and the FAQ**: `guide/<slug>.md`, `learn/<slug>.md`, `faq.md`
-- `build.mjs` — writes `guide/`, `learn/`, `faq.html`, `assets/search.json`, `sitemap.xml` and every page's footer. Never edit those by hand
+- `build.mjs` — writes `guide/`, `learn/`, `faq.html`, `health-disclaimer/`, `404.html`, `assets/search.json`, `sitemap.xml` and every page's footer. Never edit those by hand
 - `guide/` — how to use the iPhone and Watch app, a page a task (served at `/guide/<slug>/`)
 - `learn/` — losing, gaining and maintaining weight, counting calories, weighing food and nutrition, each with how it's done in Busolv. Its first page opens with the three goals (`CARDS` in `build.mjs`)
 - `faq.html` — short answers that link to the Guide and Learn. Keep its address: the apps and search engines have it
+- `health-disclaimer/`, `404.html` — written by the build too, with their words in `build.mjs`. The App Store listing of 1.3.71 links to the first. GitHub Pages shows the second for an address that isn't there
 - `support/index.html` — help and contact (served at `/support/`), the App Store listing's support link
 - `privacy-policy/index.html` — privacy policy (served at `/privacy-policy/`)
 - `terms-of-use/index.html` — terms of service (served at `/terms-of-use/`)
@@ -41,6 +42,7 @@ The pages written by hand (`index.html`, `support/`, `privacy-policy/`, `terms-o
 
 - **It describes the iPhone and Apple Watch app, 2.0.0 and later,** and was checked against `busolv-ios/`. When a screen or a label changes, change its article. Android isn't covered.
 - **Use the app's own words** for anything to tap, in `backticks`.
+- Every Learn article needs `## In Busolv`, `## Do it in Busolv` or `## Pick it in Busolv`: the build says under it that the steps are for 2.0 on iPhone, and ends the article with what Busolv is and `Get the app`.
 - **Name no prices,** as the App Store listing doesn't. They change with the offer.
 - A goal's article has the steps in the app first, then what to aim for and what to do if it isn't working.
 - The numbers in `GOALS` in `build.mjs` are the setup screenshot's. Change them together.
