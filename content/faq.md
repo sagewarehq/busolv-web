@@ -60,7 +60,9 @@ You can log food and follow your plan for free. Busolv Pro adds AI Photo, descri
 
 ### Is there a free trial?
 
-If you haven't had Busolv Pro before, you can try it free for 7 days with the yearly plan. The price after that is shown before you start. Cancel at least 24 hours before the trial ends and you won't be charged.
+If you haven't had Busolv Pro before, you may get a first-time offer: a free trial or a lower first price, depending on the plan. Busolv shows any offer you can have, and the price after it, before you pay. If it doesn't show one, the plan starts at its full price.
+
+After the offer, the plan renews at its full price. If you don't want that, cancel at least 24 hours before the offer ends.
 
 ### How do I cancel my subscription?
 
